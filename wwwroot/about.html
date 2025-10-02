@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkımızda - RentCar</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        /* Modern About Page Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .hero-about {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            color: white;
+        }
+        
+        .hero-about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1.5" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+        }
+        
+        .floating-cards {
+            position: absolute;
+            top: 50%;
+            right: 10%;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+        
+        .floating-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 1rem 0;
+            animation: floatCard 6s ease-in-out infinite;
+        }
+        
+        .floating-card:nth-child(2) {
+            animation-delay: -2s;
+        }
+        
+        .floating-card:nth-child(3) {
+            animation-delay: -4s;
+        }
+        
+        .stats-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 5rem 0;
+            position: relative;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transform: translateY(0);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(102, 126, 234, 0.2);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        
+        .story-section {
+            padding: 6rem 0;
+            background: white;
+        }
+        
+        .story-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border-radius: 30px;
+            padding: 4rem;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .story-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+        }
+        
+        .story-card:hover::before {
+            animation: shine 0.6s ease-in-out;
+        }
+        
+        .values-grid {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .value-item {
+            text-align: center;
+            padding: 2rem;
+            margin: 1rem 0;
+        }
+        
+        .value-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 2.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .value-item:hover .value-icon {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .team-section {
+            padding: 6rem 0;
+            background: #f8f9fa;
+        }
+        
+        .team-member {
+            background: white;
+            border-radius: 25px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .team-member::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: all 0.6s ease;
+        }
+        
+        .team-member:hover::before {
+            left: 100%;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(102, 126, 234, 0.2);
+        }
+        
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            border: 4px solid #667eea;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .team-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+        
+        .team-member:hover .team-avatar img {
+            transform: scale(1.1);
+        }
+        
+        .timeline-modern {
+            padding: 6rem 0;
+            background: white;
+            position: relative;
+        }
+        
+        .timeline-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-event {
+            position: relative;
+            margin: 3rem 0;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .timeline-event:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-event:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-event:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-event:nth-child(4) { animation-delay: 0.4s; }
+        .timeline-event:nth-child(5) { animation-delay: 0.5s; }
+        
+        .timeline-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+            width: 45%;
+        }
+        
+        .timeline-event:nth-child(odd) .timeline-content {
+            margin-left: auto;
+            margin-right: 5%;
+        }
+        
+        .timeline-event:nth-child(even) .timeline-content {
+            margin-right: auto;
+            margin-left: 5%;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+        }
+        
+        .cta-modern {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            padding: 6rem 0;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        
+        .cta-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="0,0 100,0 80,100 0,80" fill="rgba(255,255,255,0.05)"/></svg>');
+        }
+        
+        .btn-cta {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-cta:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            color: white;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .floating-cards {
+                display: none;
+            }
+            
+            .timeline-content {
+                width: 90%;
+                margin: 0 5% !important;
+            }
+            
+            .timeline-line {
+                left: 20px;
+            }
+            
+            .timeline-dot {
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 10px;">
+                    <i class="fas fa-car" style="color: white; font-size: 1.2rem;"></i>
+                </div>
+                <span class="fw-bold" style="font-size: 1.3rem; color: #333;">RentCar</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Ana Sayfa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html">Hakkımızda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="vehicles.html">Araçlar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services.html">Hizmetler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">İletişim</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-outline-primary ms-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            <i class="fas fa-user me-1"></i>Giriş Yap
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Kuzey Kıbrıs'ın <br><span style="background: linear-gradient(45deg, #f093fb, #f5576c); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Önde Gelen</span><br>Araç Kiralama Platformu</h1>
+                        <p class="hero-subtitle">2024 yılında kurulan RentCar, modern teknoloji ve mükemmel müşteri deneyimi ile Kuzey Kıbrıs'ta araç kiralama sektörünü yeniden tanımlıyor.</p>
+                        <a href="#story" class="btn btn-cta">
+                            <i class="fas fa-arrow-down me-2"></i>Hikayemizi Keşfedin
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="floating-cards d-none d-lg-block">
+            <div class="floating-card">
+                <h5><i class="fas fa-car me-2"></i>500+ Araç</h5>
+                <p>Modern filo</p>
+            </div>
+            <div class="floating-card">
+                <h5><i class="fas fa-users me-2"></i>50K+ Müşteri</h5>
+                <p>Mutlu deneyim</p>
+            </div>
+            <div class="floating-card">
+                <h5><i class="fas fa-map-marker-alt me-2"></i>15 Nokta</h5>
+                <p>Hizmet ağı</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="500">0</div>
+                        <h5 class="fw-bold">Araç Filosu</h5>
+                        <p class="text-muted">Her kategori araç</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="50000">0</div>
+                        <h5 class="fw-bold">Mutlu Müşteri</h5>
+                        <p class="text-muted">Güvenilir hizmet</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="15">0</div>
+                        <h5 class="fw-bold">Hizmet Noktası</h5>
+                        <p class="text-muted">Kıbrıs genelinde</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="24">0</div>
+                        <h5 class="fw-bold">Saat Hizmet</h5>
+                        <p class="text-muted">Kesintisiz destek</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story" class="story-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="story-card">
+                        <div class="text-center mb-5">
+                            <h2 class="fw-bold mb-4" style="font-size: 3rem; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Bizim Hikayemiz</h2>
+                        </div>
+                        
+                        <div class="row align-items-center">
+                            <div class="col-lg-6">
+                                <h3 class="fw-bold mb-4">2024: Yeni Bir Başlangıç</h3>
+                                <p class="lead mb-4">
+                                    RentCar, 2024 yılında Kuzey Kıbrıs'ta araç kiralama sektörüne devrim yapma vizyonuyla kuruldu. Müşteri deneyimini ön planda tutan yaklaşımımızla, sadece araç kiralamakla kalmayıp, unutulmaz seyahat anıları yaratma amacındayız.
+                                </p>
+                                <p class="mb-4">
+                                    Modern teknoloji altyapımız, geniş araç filomuz ve 7/24 müşteri destek hizmetimizle, Kuzey Kıbrıs'ın en güvenilir araç kiralama platformu olmayı hedefliyoruz. Her müşterimizin benzersiz ihtiyaçlarına özel çözümler sunarak, sektörde fark yaratıyoruz.
+                                </p>
+                                <div class="d-flex gap-3">
+                                    <div class="text-center">
+                                        <i class="fas fa-award" style="font-size: 2rem; color: #667eea; margin-bottom: 0.5rem;"></i>
+                                        <small class="d-block">Kalite Odaklı</small>
+                                    </div>
+                                    <div class="text-center">
+                                        <i class="fas fa-heart" style="font-size: 2rem; color: #667eea; margin-bottom: 0.5rem;"></i>
+                                        <small class="d-block">Müşteri Odaklı</small>
+                                    </div>
+                                    <div class="text-center">
+                                        <i class="fas fa-rocket" style="font-size: 2rem; color: #667eea; margin-bottom: 0.5rem;"></i>
+                                        <small class="d-block">Yenilikçi</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="RentCar Ofis" class="img-fluid rounded-4" style="box-shadow: 0 20px 40px rgba(0,0,0,0.15);">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-grid">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold mb-3" style="font-size: 3rem;">Değerlerimiz</h2>
+                <p class="lead opacity-75">Bizi farklı kılan temel değerler</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Güvenilirlik</h4>
+                        <p class="opacity-75">2024'ten bu yana müşterilerimize güvenilir ve kaliteli hizmet sunuyoruz.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Müşteri Odaklılık</h4>
+                        <p class="opacity-75">Her müşterimizin memnuniyeti bizim için en önemli başarı kriteridir.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">İnovasyon</h4>
+                        <p class="opacity-75">Teknolojiyi kullanarak sürekli yeniliğe ve gelişime odaklanıyoruz.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Sürdürülebilirlik</h4>
+                        <p class="opacity-75">Çevre dostu araçlar ve uygulamalarla geleceği koruyoruz.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold mb-3" style="font-size: 3rem; color: #333;">Takımımız</h2>
+                <p class="lead text-muted">RentCar ailesinin değerli üyeleri</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="team-member">
+                        <div class="team-avatar">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Ahmet Yılmaz">
+                        </div>
+                        <h5 class="fw-bold mb-1">Ahmet Yılmaz</h5>
+                        <p class="text-primary mb-2">Genel Müdür</p>
+                        <p class="text-muted small">Sektör deneyimi ile RentCar'ı liderliğe taşıyor.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="team-member">
+                        <div class="team-avatar">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Ayşe Demir">
+                        </div>
+                        <h5 class="fw-bold mb-1">Ayşe Demir</h5>
+                        <p class="text-primary mb-2">Operasyon Müdürü</p>
+                        <p class="text-muted small">Filo yönetimi ve operasyonel süreçlerin uzmanı.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="team-member">
+                        <div class="team-avatar">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Mehmet Kaya">
+                        </div>
+                        <h5 class="fw-bold mb-1">Mehmet Kaya</h5>
+                        <p class="text-primary mb-2">Teknoloji Müdürü</p>
+                        <p class="text-muted small">Dijital platform ve teknoloji altyapısının mimarı.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="team-member">
+                        <div class="team-avatar">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Fatma Özkan">
+                        </div>
+                        <h5 class="fw-bold mb-1">Fatma Özkan</h5>
+                        <p class="text-primary mb-2">Müşteri Hizmetleri Müdürü</p>
+                        <p class="text-muted small">Müşteri memnuniyeti ve hizmet kalitesinin sorumlusu.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-modern">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold mb-3" style="font-size: 3rem; color: #333;">Yolculuğumuz</h2>
+                <p class="lead text-muted">2024'te başlayan hızlı büyüme hikayemiz</p>
+            </div>
+            
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-event">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4 class="fw-bold text-primary">Ocak 2024 - Kuruluş</h4>
+                        <p>Lefkoşa'da 50 araçlık modern bir filo ile RentCar'ı kurduk. Vizyonumuz: Kuzey Kıbrıs'ın en güvenilir araç kiralama platformu olmak.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-event">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4 class="fw-bold text-primary">Mart 2024 - İlk Genişleme</h4>
+                        <p>Girne ve Gazimağusa'da hizmet noktaları açtık. Filomuz 150 araca ulaştı ve müşteri memnuniyet oranımız %98'i geçti.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-event">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4 class="fw-bold text-primary">Haziran 2024 - Dijital Platform</h4>
+                        <p>Online rezervasyon sistemi ve mobil uygulama hayata geçirildi. Müşterilerimiz artık 7/24 araç kiralayabiliyor.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-event">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4 class="fw-bold text-primary">Eylül 2024 - Sürdürülebilirlik</h4>
+                        <p>Filomıza elektrikli ve hibrit araçları ekledik. Çevre dostu hizmet anlayışımızla sektörde öncü olduk.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-event">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4 class="fw-bold text-primary">Aralık 2024 - Liderlik</h4>
+                        <p>500+ araçlık filo ile Kuzey Kıbrıs'ın önde gelen kiralama şirketi olduk. 50.000+ mutlu müşteriye hizmet verdik.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-modern">
+        <div class="container position-relative">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="fw-bold mb-4" style="font-size: 3rem;">RentCar Ailesine Katılın</h2>
+                    <p class="lead mb-5 opacity-75">Güvenilir araç kiralama deneyimi için bizi tercih edin. Unutulmaz yolculuklar sizi bekliyor!</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="index.html#booking-form" class="btn btn-cta">
+                            <i class="fas fa-car me-2"></i>Hemen Rezervasyon Yapın
+                        </a>
+                        <a href="vehicles.html" class="btn btn-cta">
+                            <i class="fas fa-eye me-2"></i>Araç Filomuzı Görün
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="footer-brand">
+                        <i class="fas fa-car text-primary me-2"></i>
+                        <span class="fw-bold">RentCar</span>
+                    </div>
+                    <p class="text-muted mt-2">Modern araç kiralama deneyimi</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                    <p class="text-muted mt-2 mb-0">&copy; 2024 RentCar. Tüm hakları saklıdır.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Giriş Yap</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">E-posta</label>
+                            <input type="email" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Şifre</label>
+                            <input type="password" class="form-control">
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Beni hatırla</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p class="mb-0">Hesabınız yok mu? <a href="#" class="text-primary">Kayıt olun</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Counter Animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    
+                    if (target >= 1000) {
+                        counter.textContent = Math.floor(current).toLocaleString() + '+';
+                    } else {
+                        counter.textContent = Math.floor(current) + (target === 24 ? '/7' : '+');
+                    }
+                }, 16);
+            });
+        }
+        
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('stats-section')) {
+                        animateCounters();
+                        observer.unobserve(entry.target);
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observe stats section
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 30px rgba(0, 0, 0, 0.15)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html> 

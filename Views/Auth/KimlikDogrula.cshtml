@@ -1,0 +1,411 @@
+﻿@model Proje406.Models.Kullanici
+@{
+    ViewData["Title"] = "Profil Doğrulama";
+
+    string durum = "kimlik-yok";
+    if (!string.IsNullOrEmpty(Model.EhliyetBelgesiUrl) && !Model.EhliyetDogrulandiMi)
+    {
+        durum = "inceleniyor";
+    }
+    else if (Model.EhliyetDogrulandiMi)
+    {
+        durum = "onaylandi";
+    }
+}
+<style>
+    body {
+        background-color: #f9f9f9;
+        color: #333;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .card {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        overflow: hidden;
+    }
+
+    .card-header {
+        background-color: #fff;
+        border-bottom: 1px solid #f0f0f0;
+        padding: 20px 25px;
+    }
+
+    .card-body {
+        padding: 30px;
+    }
+
+    .verification-steps {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 40px;
+        position: relative;
+    }
+
+        .verification-steps::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #e9ecef;
+            z-index: 0;
+        }
+
+    .step {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        width: 33.333%;
+    }
+
+    .step-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: #e9ecef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 10px;
+        color: #6c757d;
+        font-size: 20px;
+        transition: all 0.3s ease;
+    }
+
+    .step.active .step-icon {
+        background-color: #4a89dc;
+        color: white;
+        box-shadow: 0 5px 15px rgba(74, 137, 220, 0.3);
+    }
+
+    .step.completed .step-icon {
+        background-color: #28a745;
+        color: white;
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+    }
+
+    .step-title {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #6c757d;
+        margin-bottom: 5px;
+    }
+
+    .step.active .step-title {
+        color: #4a89dc;
+        font-weight: 600;
+    }
+
+    .step.completed .step-title {
+        color: #28a745;
+        font-weight: 600;
+    }
+
+    .step-desc {
+        font-size: 0.8rem;
+        color: #adb5bd;
+    }
+
+    .upload-area {
+        border: 2px dashed #e0e0e0;
+        border-radius: 16px;
+        padding: 40px 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background-color: #f8f9fa;
+    }
+
+        .upload-area:hover {
+            border-color: #4a89dc;
+            background-color: #f0f7ff;
+        }
+
+    .upload-icon {
+        font-size: 48px;
+        color: #adb5bd;
+        margin-bottom: 15px;
+        transition: all 0.3s ease;
+    }
+
+    .upload-area:hover .upload-icon {
+        color: #4a89dc;
+        transform: translateY(-5px);
+    }
+
+    .form-control, .form-select {
+        border: 1px solid #e0e0e0;
+        padding: 12px 15px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        background-color: #f8f9fa;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #4a89dc;
+            box-shadow: 0 0 0 0.15rem rgba(74, 137, 220, 0.15);
+            background-color: #fff;
+        }
+
+    .form-label {
+        font-weight: 500;
+        font-size: 0.9rem;
+        color: #495057;
+        margin-bottom: 8px;
+    }
+
+    .btn-primary {
+        background-color: #4a89dc;
+        border-color: #4a89dc;
+        border-radius: 10px;
+        padding: 12px 25px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+        .btn-primary:hover {
+            background-color: #3b7ddb;
+            border-color: #3b7ddb;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 137, 220, 0.2);
+        }
+
+    .btn-outline-secondary {
+        border-color: #e0e0e0;
+        color: #6c757d;
+        border-radius: 10px;
+        padding: 12px 25px;
+        font-weight: 500;
+    }
+
+        .btn-outline-secondary:hover {
+            background-color: #f8f9fa;
+            color: #495057;
+        }
+
+    .id-preview-container {
+        position: relative;
+        margin-top: 20px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .id-preview {
+        width: 100%;
+        max-height: 250px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    .remove-image-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background-color: rgba(255,255,255,0.9);
+        border: none;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #dc3545;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+        .remove-image-btn:hover {
+            background-color: #dc3545;
+            color: white;
+        }
+
+    .info-card {
+        border-radius: 12px;
+        border-left: 4px solid #4a89dc;
+        background-color: #f0f7ff;
+        padding: 15px;
+    }
+
+    .accordion-button:not(.collapsed) {
+        background-color: #f0f7ff;
+        color: #4a89dc;
+        box-shadow: none;
+    }
+
+    .accordion-button:focus {
+        box-shadow: none;
+        border-color: #e0e0e0;
+    }
+
+    .accordion-item {
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 10px;
+        border: 1px solid #e0e0e0;
+    }
+
+        .accordion-item:first-of-type .accordion-button {
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+    .accordion-header {
+        margin-bottom: 0;
+    }
+</style>
+<div class="container mt-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            @if (TempData["Basarili"] != null)
+            {
+                <div class="alert alert-success">@TempData["Basarili"]</div>
+            }
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4 class="mb-0">Profil Doğrulama</h4>
+                </div>
+                <div class="card-body">
+                    <!-- Doğrulama Adımları -->
+                    <div class="verification-steps d-flex justify-content-between mb-4">
+                        <div class="step @(durum != "kimlik-yok" ? "active" : "") text-center">
+                            <div class="step-icon mb-2">
+                                <i class="fas fa-id-card fa-2x"></i>
+                            </div>
+                            <div class="step-title fw-bold">Kimlik Yükle</div>
+                            <div class="step-desc small">Kimliğinizi yükleyin</div>
+                        </div>
+                        <div class="step @(durum == "inceleniyor" ? "active" : "") text-center">
+                            <div class="step-icon mb-2">
+                                <i class="fas fa-search fa-2x"></i>
+                            </div>
+                            <div class="step-title fw-bold">İnceleme</div>
+                            <div class="step-desc small">Bilgileriniz inceleniyor</div>
+                        </div>
+                        <div class="step @(durum == "onaylandi" ? "active" : "") text-center">
+                            <div class="step-icon mb-2">
+                                <i class="fas fa-check fa-2x"></i>
+                            </div>
+                            <div class="step-title fw-bold">Doğrulandı</div>
+                            <div class="step-desc small">Profiliniz doğrulandı</div>
+                        </div>
+                    </div>
+
+                    <!-- Bilgi Kartı -->
+                    <div class="alert alert-info mb-4">
+                        <h6 class="mb-1">Neden Profil Doğrulama?</h6>
+                        <p class="mb-0 small">Doğrulanmış profiller daha fazla güven oluşturur ve daha hızlı satış yapmanızı sağlar. Doğrulama rozeti, profilinizde görünür olacaktır.</p>
+                    </div>
+                    @if (TempData["Hata"] != null)
+                    {
+                        <div class="alert alert-warning text-center mb-4">
+                            @TempData["Hata"]
+                        </div>
+                    }
+                    @if (durum == "kimlik-yok")
+                    {
+                        <form asp-action="KimlikDogrula" method="post" enctype="multipart/form-data">
+                            @Html.AntiForgeryToken()
+
+                            <div class="mb-4">
+                                <label class="form-label"> Kimliğinizi Yükleyin <span class="text-danger">*</span></label>
+                                <input type="file" name="KimlikDosyasi" accept="image/*" class="form-control" required />
+                            </div>
+
+                            <div class="row mb-4">
+                               
+                                <div class="col-md-6">
+                                    <label class="form-label">TC No <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" name="OgrenciNo" value="@Model.TcNo" required />
+                                </div>
+                            </div>
+
+                            <div class="mb-4 form-check">
+                                <input type="checkbox" class="form-check-input" id="termsCheck" required>
+                                <label class="form-check-label" for="termsCheck">
+                                    Kimlik bilgilerimin doğrulama amacıyla kullanılmasını kabul ediyorum
+                                </label>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <a asp-action="Profil" class="btn btn-outline-secondary">
+                                    <i class="fas fa-arrow-left me-2"></i> Geri Dön
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane me-2"></i> Doğrulama Talebini Gönder
+                                </button>
+                            </div>
+                        </form>
+                    }
+                    else if (durum == "inceleniyor")
+                    {
+                        <div class="text-center">
+                            <i class="fas fa-clock fa-3x text-warning mb-3"></i>
+                            <p class="text-muted">Doğrulama talebiniz alınmıştır. Kimliğiniz inceleniyor.</p>
+                            <p class="small text-muted">Yükleme tarihi: @Model.EhliyetYuklemeTarihi?.ToString("dd MMM yyyy HH:mm")</p>
+                        </div>
+                    }
+                    else if (durum == "onaylandi")
+                    {
+                        <div class="text-center">
+                            <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                            <p class="text-success fw-bold">Tebrikler! Kimliğiniz başarıyla doğrulandı.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- SSS Kartı -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Sıkça Sorulan Sorular</h5>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqOne">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                    Doğrulama işlemi ne kadar sürer?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Genellikle 24-48 saat içinde tamamlanır. Bildirim e-posta ile gönderilir.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                    Kimlik bilgilerim güvende mi?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Bilgileriniz sadece doğrulama için kullanılır, şifreli saklanır ve sonrasında silinir.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                    Doğrulama reddedilirse ne olur?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Ret sebebi tarafınıza bildirilir. Gerekli düzenlemeler sonrası tekrar başvuru yapabilirsiniz.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

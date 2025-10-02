@@ -1,0 +1,89 @@
+﻿@model Proje406.Models.Kullanici
+
+@{
+    ViewData["Title"] = "Satıcı Paneli";
+    var toplamSatis = Model.SaticiTalepleri.Count(t => t.Durum == "Tamamlandi" || t.Durum == "TeslimEdildi");
+    var puanlar = Model.AlinanYorumlar.Select(y => y.Puan);
+    var ortalamaPuan = puanlar.Any() ? puanlar.Average() : 0;
+    var bekleyen = Model.SaticiTalepleri.Where(t => t.Durum == "Bekliyor").ToList();
+    var tamamlanan = Model.SaticiTalepleri.Where(t => t.Durum == "Tamamlandi").ToList();
+}
+
+<div class="container py-5">
+    <h2 class="mb-4">📊 Satıcı Paneli</h2>
+
+    <div class="row mb-4 g-3">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5 class="card-title">📈 Toplam Satış</h5>
+                    <p class="card-text display-6">@toplamSatis</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5 class="card-title">⭐ Ortalama Puan</h5>
+                    <p class="card-text display-6">@ortalamaPuan.ToString("0.0")</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <h5 class="card-title">🕒 Bekleyen Talepler</h5>
+                    <p class="card-text display-6">@bekleyen.Count()</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <a asp-controller="Auth" asp-action="UrunEkle" class="btn btn-outline-primary w-100 h-100 d-flex align-items-center justify-content-center">
+                <i class="fas fa-plus-circle me-2"></i> Yeni Ürün Ekle
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h5 class="mb-0">📋 Satış Taleplerim (Bekleyen)</h5>
+        </div>
+        <div class="card-body">
+            @if (bekleyen.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Ürün</th>
+                                <th>Alıcı</th>
+                                <th>Durum</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var talep in bekleyen)
+                            {
+                                <tr>
+                                    <td>@talep.Urun.Isim</td>
+                                    <td>@talep.Alici.Isim</td>
+                                    <td><span class="badge bg-warning">@talep.Durum</span></td>
+                                    <td>
+                                        <form asp-controller="Satinal" asp-action="SaticiOnayla" method="post">
+                                            <input type="hidden" name="id" value="@talep.Id" />
+                                            <button type="submit" class="btn btn-sm btn-success">Onayla</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">Bekleyen satış talebi bulunmamaktadır.</p>
+            }
+        </div>
+    </div>
+</div>

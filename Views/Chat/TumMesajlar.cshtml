@@ -1,0 +1,79 @@
+﻿@model List<Proje406.Models.Kullanici>
+@{
+    ViewData["Title"] = "Mesajlarım";
+}
+
+<style>
+    .message-list {
+        max-width: 800px;
+        margin: 50px auto;
+        background-color: #fff;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+        margin-top: 80px;
+    }
+
+        .message-list h3 {
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+    .message-item {
+        transition: background-color 0.2s ease;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+        .message-item:hover {
+            background-color: #f8f9fa;
+            text-decoration: none;
+        }
+
+    .message-user {
+        font-weight: 500;
+        font-size: 1.05rem;
+    }
+
+    .message-meta {
+        font-size: 0.85rem;
+        color: #888;
+    }
+
+    .message-avatar img {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 50%;
+        margin-right: 15px;
+    }
+</style>
+
+<section class="message-list">
+    <h3>💬 Mesajlaştığınız Kişiler</h3>
+
+    @if (Model.Any())
+    {
+        foreach (var kisi in Model)
+        {
+            <a asp-controller="Chat" asp-action="Sohbet" asp-route-aliciId="@kisi.Id" class="d-flex align-items-center message-item text-dark">
+                <div class="message-avatar">
+                    <img src="@(!string.IsNullOrEmpty(kisi.ProfilResmi) ? kisi.ProfilResmi  : "/img/default-profile.jpg")" alt="Profil Resmi" />
+                </div>
+                <div>
+                    <div class="message-user">@kisi.Isim @kisi.Soyisim</div>
+                    
+                </div>
+                <div class="ms-auto">
+                    <i class="fas fa-chevron-right text-muted"></i>
+                </div>
+            </a>
+        }
+    }
+    else
+    {
+        <div class="text-center text-muted">Henüz kimseyle mesajlaşmadınız.</div>
+    }
+</section>

@@ -1,0 +1,114 @@
+﻿@model Proje406.Models.Kullanici
+@{
+    ViewData["Title"] = $"{Model.Isim} {Model.Soyisim} - Profil";
+    var aktifUrunler = Model.Urunler.Where(u => u.Bulunabilir).ToList();
+}
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <!-- Profil Kartı -->
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-body text-center">
+                        <img src="@(!string.IsNullOrEmpty(Model.ProfilResmi) ? Model.ProfilResmi : "/images/default-profile.png")"
+                             class="rounded-circle img-thumbnail mb-3"
+                             style="width: 120px; height: 120px; object-fit: cover;" />
+
+                        <h4>@Model.Isim @Model.Soyisim</h4>
+                        
+
+                        @if (!string.IsNullOrEmpty(Model.Hakkinda))
+                        {
+                            <p class="text-muted small">@Model.Hakkinda</p>
+                        }
+
+                        <div class="mb-3">
+                            <span class="badge bg-primary">Toplam Aktif İlan: @aktifUrunler.Count</span>
+                        </div>
+
+                        <div class="text-muted">
+                            <i class="fas fa-envelope me-2"></i> @Model.Email
+                            @if (!string.IsNullOrEmpty(Model.Telefon))
+                            {
+                                <br />
+                                <i class="fas fa-phone-alt me-2"></i> @Model.Telefon
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sekmeler -->
+                <ul class="nav nav-tabs mb-3" id="profilTabs" role="tablist">
+                    <li class="nav-item">
+                        <button class="nav-link active" id="ilanlar-tab" data-bs-toggle="tab" data-bs-target="#ilanlar" type="button">🛍️ Satıcının İlanları</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" id="yorumlar-tab" data-bs-toggle="tab" data-bs-target="#yorumlar" type="button">⭐ Yapılan Yorumlar</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="profilTabContent">
+                    <!-- Aktif İlanlar -->
+                    <div class="tab-pane fade show active" id="ilanlar" role="tabpanel">
+                        @if (aktifUrunler.Any())
+                        {
+                            <div class="row g-3">
+                                @foreach (var urun in aktifUrunler)
+                                {
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <img src="@urun.ResimUrl" class="card-img-top" alt="@urun.Isim" style="height:180px; object-fit:cover;" />
+                                            <div class="card-body">
+                                                <h6 class="card-title">@urun.Isim</h6>
+                                                <p class="card-text text-muted small">@urun.Aciklama?.Substring(0, Math.Min(60, urun.Aciklama.Length))...</p>
+                                                <p class="fw-bold text-primary">@urun.Fiyat.ToString("N2") TL</p>
+                                            </div>
+                                            <div class="card-footer bg-white">
+                                                <a asp-controller="Urun" asp-action="UrunDetay" asp-route-id="@urun.Id" class="btn btn-sm btn-outline-primary w-100">İncele</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-info">Satıcının şu anda aktif ilanı bulunmamaktadır.</div>
+                        }
+                    </div>
+
+                    <!-- Yapılan Yorumlar -->
+                    <div class="tab-pane fade" id="yorumlar" role="tabpanel">
+                        @if (Model.AlinanYorumlar != null && Model.AlinanYorumlar.Any())
+                        {
+                            @foreach (var yorum in Model.AlinanYorumlar.OrderByDescending(y => y.Tarih))
+                            {
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <strong>⭐ @yorum.Puan / 5</strong>
+                                            <small class="text-muted">@yorum.Tarih.ToString("dd MMM yyyy")</small>
+                                        </div>
+
+                                        <p class="mt-2 mb-2">@yorum.Icerik</p>
+
+                                        <div class="text-muted small">
+                                            <i class="fas fa-user me-1 text-secondary"></i>
+                                            Yorum Yapan: @yorum.Yazan?.Isim @yorum.Yazan?.Soyisim
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+
+                        }
+                        else
+                        {
+                            <div class="alert alert-secondary">Bu satıcı hakkında henüz yorum yapılmamış.</div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

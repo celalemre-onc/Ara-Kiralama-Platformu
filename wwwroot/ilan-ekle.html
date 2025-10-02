@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İlan Ekle - Kampüs Market</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Özel CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        
+        .form-section {
+            background-color: #ffffff;
+            border-radius: 8px;
+        }
+        
+        .preview-section {
+            background-color: #ffffff;
+            border-radius: 8px;
+        }
+        
+        .preview-card {
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .preview-image {
+            height: 180px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .form-control, .form-select {
+            border: 1px solid #e0e0e0;
+            padding: 10px 15px;
+            border-radius: 6px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #4a89dc;
+            box-shadow: 0 0 0 0.15rem rgba(74, 137, 220, 0.15);
+        }
+        
+        .category-icon {
+            width: 32px;
+            height: 32px;
+            background-color: #f5f5f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        .sticky-top {
+            top: 80px;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .upload-area {
+            border: 1px dashed #e0e0e0;
+            border-radius: 6px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .upload-area:hover {
+            border-color: #4a89dc;
+            background-color: #f8f9fa;
+        }
+        
+        .card {
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .btn-primary {
+            background-color: #4a89dc;
+            border-color: #4a89dc;
+        }
+        
+        .btn-primary:hover {
+            background-color: #3b7ddb;
+            border-color: #3b7ddb;
+        }
+        
+        .text-primary {
+            color: #4a89dc !important;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .section-subtitle {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .list-group-item {
+            border: none;
+            padding: 10px 0;
+        }
+        
+        footer {
+            background-color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigasyon Çubuğu -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <button class="navbar-toggler me-2 border-0" type="button" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="logo-container me-2">
+                    <div class="logo-circle">
+                        <i class="fas fa-store text-white"></i>
+                    </div>
+                </div>
+                <span class="fw-bold text-primary">Kampüs<span class="text-dark">Market</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="index.html">
+                            <i class="fas fa-home me-1"></i> Ana Sayfa
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="categories.html">
+                            <i class="fas fa-th-large me-1"></i> Kategoriler
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active px-3" href="ilan-ekle.html">
+                            <i class="fas fa-plus-circle me-1"></i> İlan Ekle
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="hakkimizda.html">
+                            <i class="fas fa-info-circle me-1"></i> Hakkımızda
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="login.html" class="btn btn-outline-primary me-2">
+                        <i class="fas fa-sign-in-alt me-1"></i> Giriş Yap
+                    </a>
+                    <a href="register.html" class="btn btn-primary">
+                        <i class="fas fa-user-plus me-1"></i> Kayıt Ol
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- İlan Ekle Bölümü -->
+    <div class="container mt-5 pt-4">
+        <div class="row g-4">
+            <!-- Form Bölümü -->
+            <div class="col-lg-7 py-3">
+                <div class="form-section p-4">
+                    <h3 class="section-title"><i class="fas fa-plus-circle me-2 text-primary"></i>Yeni İlan</h3>
+                    <p class="section-subtitle">Ürününüzü satmak için gerekli bilgileri doldurun.</p>
+                    
+                    <form id="ilanForm">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label for="ilanBaslik" class="form-label">İlan Başlığı <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="ilanBaslik" placeholder="Ürününüzü kısaca tanımlayan bir başlık yazın" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="kategori" class="form-label">Kategori <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="kategori" required>
+                                        <option value="" selected disabled>Kategori seçin</option>
+                                        <option value="ders-kitaplari">Ders Kitapları</option>
+                                        <option value="elektronik">Elektronik</option>
+                                        <option value="mobilya">Mobilya</option>
+                                        <option value="giyim">Giyim</option>
+                                        <option value="spor-hobi">Spor & Hobi</option>
+                                        <option value="mutfak">Mutfak Eşyaları</option>
+                                        <option value="kirtasiye">Kırtasiye</option>
+                                        <option value="diger">Diğer</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="aciklama" class="form-label">Açıklama <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="aciklama" rows="4" placeholder="Ürününüz hakkında detaylı bilgi verin" required></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="fiyat" class="form-label">Fiyat (TL) <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" id="fiyat" placeholder="0" min="0" required>
+                                            <span class="input-group-text">TL</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6 mb-3">
+                                        <label for="kampus" class="form-label">Kampüs / Konum <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="kampus" required>
+                                            <option value="" selected disabled>Konum seçin</option>
+                                            <option value="merkez">Merkez Kampüs</option>
+                                            <option value="dogu">Doğu Kampüs</option>
+                                            <option value="bati">Batı Kampüs</option>
+                                            <option value="kuzey-yurt">Kuzey Yurt</option>
+                                            <option value="guney-yurt">Güney Yurt</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label for="fotograflar" class="form-label">Ürün Fotoğrafları <span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control d-none" id="fotograflar" multiple accept="image/*" required>
+                                    <div class="upload-area" id="uploadArea">
+                                        <i class="fas fa-cloud-upload-alt fa-2x text-primary mb-2"></i>
+                                        <h6>Fotoğraf Yükle</h6>
+                                        <p class="text-muted small">Fotoğrafları sürükleyip bırakın veya tıklayarak seçin</p>
+                                    </div>
+                                    <div class="form-text">Sadece 1 tane fotoğraf ekleyebilirsiniz.</div>
+                                    <div class="row mt-3" id="onizlemeAlani"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4 mt-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="kurallarKabul" required>
+                                <label class="form-check-label" for="kurallarKabul">
+                                    <a href="#" class="text-decoration-none">Kullanım şartlarını</a> okudum ve kabul ediyorum <span class="text-danger">*</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane me-2"></i>İlanı Yayınla
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Önizleme Bölümü -->
+            <div class="col-lg-5 py-3 d-none d-lg-block">
+                <div class="preview-section p-4">
+                    <div class="sticky-top">
+                        <h3 class="section-title">Önizleme</h3>
+                        <p class="section-subtitle">İlanınız yayınlandığında bu şekilde görünecektir.</p>
+                        
+                        <div class="preview-card mb-4">
+                            <div class="preview-image">
+                                <i class="fas fa-image fa-2x text-muted"></i>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title" id="previewTitle">İlan Başlığı</h5>
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="category-icon">
+                                        <i class="fas fa-th text-primary"></i>
+                                    </div>
+                                    <span id="previewCategory">Kategori</span>
+                                </div>
+                                <p class="card-text text-muted" id="previewDescription">Ürün açıklaması burada görünecektir...</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="text-primary mb-0" id="previewPrice">0 TL</h5>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between">
+                                    <small class="text-muted"><i class="fas fa-map-marker-alt me-1"></i> <span id="previewLocation">Konum</span></small>
+                                    <small class="text-muted"><i class="fas fa-clock me-1"></i> Yeni İlan</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="mb-3">İlan Verme İpuçları</h6>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item px-0">
+                                        <i class="fas fa-check-circle text-success me-2"></i>
+                                        <span class="small">Net başlık ve detaylı açıklama kullanın</span>
+                                    </li>
+                                    <li class="list-group-item px-0">
+                                        <i class="fas fa-check-circle text-success me-2"></i>
+                                        <span class="small">Kaliteli ve net fotoğraflar ekleyin</span>
+                                    </li>
+                                    <li class="list-group-item px-0">
+                                        <i class="fas fa-check-circle text-success me-2"></i>
+                                        <span class="small">Gerçekçi fiyat belirleyin</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-white py-4 mt-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="mb-3">KampüsMarket</h5>
+                    <p class="small">Üniversite öğrencileri arasında güvenli ve kolay alışveriş platformu.</p>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                    <h5 class="mb-3">Hızlı Linkler</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="index.html" class="text-white text-decoration-none">Ana Sayfa</a></li>
+                        <li><a href="categories.html" class="text-white text-decoration-none">Kategoriler</a></li>
+                        <li><a href="ilan-ekle.html" class="text-white text-decoration-none">İlan Ver</a></li>
+                        <li><a href="hakkimizda.html" class="text-white text-decoration-none">Hakkımızda</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="mb-3">İletişim</h5>
+                    <ul class="list-unstyled small">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Üniversite Kampüsü, Merkez Bina</li>
+                        <li><i class="fas fa-phone me-2"></i> (0212) 123 45 67</li>
+                        <li><i class="fas fa-envelope me-2"></i> iletisim@kampusmarket.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 small">&copy; 2023 KampüsMarket. Tüm hakları saklıdır.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-white text-decoration-none me-3 small">Gizlilik Politikası</a>
+                    <a href="#" class="text-white text-decoration-none small">Kullanım Şartları</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Özel JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Form alanlarını önizleme ile bağlama
+            const ilanBaslik = document.getElementById('ilanBaslik');
+            const kategori = document.getElementById('kategori');
+            const aciklama = document.getElementById('aciklama');
+            const fiyat = document.getElementById('fiyat');
+            const kampus = document.getElementById('kampus');
+            
+            const previewTitle = document.getElementById('previewTitle');
+            const previewCategory = document.getElementById('previewCategory');
+            const previewDescription = document.getElementById('previewDescription');
+            const previewPrice = document.getElementById('previewPrice');
+            const previewLocation = document.getElementById('previewLocation');
+            
+            // Başlık değiştiğinde önizlemeyi güncelle
+            ilanBaslik.addEventListener('input', function() {
+                previewTitle.textContent = this.value || 'İlan Başlığı';
+            });
+            
+            // Kategori değiştiğinde önizlemeyi güncelle
+            kategori.addEventListener('change', function() {
+                const selectedOption = this.options[this.selectedIndex];
+                previewCategory.textContent = selectedOption.text !== 'Kategori seçin' ? selectedOption.text : 'Kategori';
+            });
+            
+            // Açıklama değiştiğinde önizlemeyi güncelle
+            aciklama.addEventListener('input', function() {
+                previewDescription.textContent = this.value || 'Ürün açıklaması burada görünecektir...';
+            });
+            
+            // Fiyat değiştiğinde önizlemeyi güncelle
+            fiyat.addEventListener('input', function() {
+                let fiyatText = this.value ? `${this.value} TL` : '0 TL';
+                previewPrice.textContent = fiyatText;
+            });
+            
+            // Konum değiştiğinde önizlemeyi güncelle
+            kampus.addEventListener('change', function() {
+                const selectedOption = this.options[this.selectedIndex];
+                previewLocation.textContent = selectedOption.text !== 'Konum seçin' ? selectedOption.text : 'Konum';
+            });
+            
+            // Fotoğraf yükleme alanı
+            const uploadArea = document.getElementById('uploadArea');
+            const fotograflarInput = document.getElementById('fotograflar');
+            const onizlemeAlani = document.getElementById('onizlemeAlani');
+            
+            uploadArea.addEventListener('click', function() {
+                fotograflarInput.click();
+            });
+            
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('border-primary');
+            });
+            
+            uploadArea.addEventListener('dragleave', function() {
+                this.classList.remove('border-primary');
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('border-primary');
+                fotograflarInput.files = e.dataTransfer.files;
+                fotograflarInput.dispatchEvent(new Event('change'));
+            });
+            
+            fotograflarInput.addEventListener('change', function() {
+                onizlemeAlani.innerHTML = '';
+                
+                if (this.files) {
+                    const maxFiles = 5;
+                    const fileCount = this.files.length > maxFiles ? maxFiles : this.files.length;
+                    
+                    for (let i = 0; i < fileCount; i++) {
+                        const file = this.files[i];
+                        
+                        if (file.type.match('image.*')) {
+                            const reader = new FileReader();
+                            
+                            reader.onload = function(e) {
+                                const col = document.createElement('div');
+                                col.className = 'col-4 mb-2';
+                                
+                                const imgContainer = document.createElement('div');
+                                imgContainer.className = 'position-relative';
+                                
+                                const img = document.createElement('img');
+                                img.src = e.target.result;
+                                img.className = 'img-thumbnail';
+                                img.style.height = '80px';
+                                img.style.objectFit = 'cover';
+                                
+                                imgContainer.appendChild(img);
+                                col.appendChild(imgContainer);
+                                onizlemeAlani.appendChild(col);
+                                
+                                // İlk fotoğrafı önizlemede göster
+                                if (i === 0) {
+                                    const previewImage = document.querySelector('.preview-image');
+                                    previewImage.innerHTML = '';
+                                    const previewImg = document.createElement('img');
+                                    previewImg.src = e.target.result;
+                                    previewImg.className = 'img-fluid';
+                                    previewImg.style.height = '180px';
+                                    previewImg.style.objectFit = 'cover';
+                                    previewImage.appendChild(previewImg);
+                                }
+                            };
+                            
+                            reader.readAsDataURL(file);
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

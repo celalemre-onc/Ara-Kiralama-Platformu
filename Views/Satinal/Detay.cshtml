@@ -1,0 +1,238 @@
+﻿@model Proje406.Models.KiralamaTalebi
+
+@{
+    ViewData["Title"] = "Satın Alma Adımları";
+    var durum = Model.Durum;
+    int aktifAdim = durum == "Bekliyor" ? 1 :
+                 durum == "Onaylandi" ? 2 :
+                 durum == "TeslimEdildi" ? 3 :
+                 durum == "Tamamlandi" ? 4 :
+                 5;
+}
+
+<style>
+    .adimlar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    position: relative;
+    }
+
+    .adimlar::before {
+    content: '';
+    position: absolute;
+    top: 25px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #dee2e6;
+    z-index: 0;
+    }
+
+    .adim {
+    text-align: center;
+    z-index: 1;
+    width: 25%;
+    }
+
+    .adim-icon {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background-color: #dee2e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #6c757d;
+    }
+
+    .adim.active .adim-icon {
+    background-color: #4a89dc;
+    color: white;
+    box-shadow: 0 5px 15px rgba(74, 137, 220, 0.3);
+    }
+
+    .adim.completed .adim-icon {
+    background-color: #28a745;
+    color: white;
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+    }
+
+    .adim-title {
+    font-weight: 500;
+    color: #6c757d;
+    }
+
+    .adim.active .adim-title {
+    color: #4a89dc;
+    }
+
+    .adim.completed .adim-title {
+    color: #28a745;
+    }
+</style>
+
+<div class="container mt-5">
+    <h2 class="mb-4">Kiralama Süreci</h2>
+
+    <!-- Adım çubuğu -->
+    <div class="adimlar">
+        <div class="adim @(aktifAdim >= 1 ? (aktifAdim == 1 ? "active" : "completed") : "")">
+            <div class="adim-icon"><i class="fas fa-user-check"></i></div>
+            <div class="adim-title">Satıcı Onayı</div>
+        </div>
+        <div class="adim @(aktifAdim >= 2 ? (aktifAdim == 2 ? "active" : "completed") : "")">
+            <div class="adim-icon"><i class="fas fa-map-marked-alt"></i></div>
+            <div class="adim-title">Teslimat Konumu</div>
+        </div>
+        <div class="adim @(aktifAdim >= 3 ? (aktifAdim == 3 ? "active" : "completed") : "")">
+            <div class="adim-icon"><i class="fas fa-box"></i></div>
+            <div class="adim-title">Teslim Alındı</div>
+        </div>
+        <div class="adim @(aktifAdim == 4 ? "active" : "")">
+            <div class="adim-icon"><i class="fas fa-star"></i></div>
+            <div class="adim-title">Yorum Yapıldı</div>
+        </div>
+        <div class="adim @(aktifAdim == 5 ? "active" : "")">
+            <div class="adim-icon"><i class="fas fa-flag-checkered"></i></div>
+            <div class="adim-title">Kiralama Sonlandı</div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="row g-0">
+            <div class="col-md-4">
+                <img src="@Model.Urun.ResimUrl" class="img-fluid rounded-start" alt="@Model.Urun.Isim" style="height: 100%; object-fit: cover;">
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h4 class="card-title">@Model.Urun.Isim</h4>
+                    <p class="card-text">@Model.Urun.Aciklama</p>
+                    <p><strong>Satıcı:</strong> @Model.Satici.Isim</p>
+                    <p><strong>Durum:</strong> <span class="badge bg-info text-dark">@Model.Durum</span></p>
+
+                    @{
+                        int gunSayisi = Model.BitisTarihi != null
+                        ? (Model.BitisTarihi - Model.BaslangicTarihi).Days
+                        : 1;
+
+                        gunSayisi = gunSayisi <= 0 ? 1 : gunSayisi;
+
+                        var toplamUrunTutari = Model.Urun.Fiyat * gunSayisi;
+                        var ekHizmetTutari = Model.KiralamaEkHizmetler.Sum(k => k.EkHizmet.Fiyat);
+                    }
+
+                    <hr />
+                    <h5 class="mb-2 text-primary">Kiralama Bilgileri</h5>
+                    <ul class="list-group list-group-flush">
+                        @if (Model.Durum == "KiralamaSonlandi")
+                        {
+                            
+                        
+                        <li class="list-group-item">
+                            <strong>Kiralama Tarihleri:</strong>
+                            @Model.BaslangicTarihi.ToString("dd.MM.yyyy") - @Model.BitisTarihi.ToString("dd.MM.yyyy")
+                            (<strong>@gunSayisi gün</strong>)
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Günlük Fiyat:</strong> @Model.Urun.Fiyat.ToString("N2") TL
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Ek Hizmet Ücreti:</strong> @ekHizmetTutari.ToString("N2") TL
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Toplam Tutar:</strong> <span class="text-success fw-bold">@Model.ToplamTutar.ToString("N2") TL</span>
+                        </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (durum == "Bekliyor")
+    {
+        <div class="alert alert-warning">
+            <i class="fas fa-clock me-2"></i>Satıcının onayı bekleniyor...
+        </div>
+    }
+    else if (durum == "Onaylandi")
+    {
+        <div class="alert alert-info">
+            <i class="fas fa-map-marker-alt me-2"></i>Satıcı talebi onayladı. Aşağıdaki konumdan ürünü teslim alabilirsiniz.
+        </div>
+
+        @if (Model.Urun?.Konum != null)
+        {
+            <div class="mb-4">
+                <h5 class="mb-2">Ürün Konumu: <span class="text-primary">@Model.Urun.Konum.Ad</span></h5>
+                <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                    <iframe src="https://www.google.com/maps?q=@Model.Urun.Konum.Enlem.ToString(System.Globalization.CultureInfo.InvariantCulture),@Model.Urun.Konum.Boylam.ToString(System.Globalization.CultureInfo.InvariantCulture)&z=16&output=embed"
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+                            allowfullscreen
+                            loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        }
+
+        else
+        {
+            <div class="alert alert-warning">Konum bilgisi bulunamadı.</div>
+        }
+
+
+        <form asp-action="TeslimAl" asp-controller="Satinal" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button class="btn btn-success w-100">
+                <i class="fas fa-box-check me-2"></i> Teslim Aldım
+            </button>
+        </form>
+    }
+    else if (durum == "TeslimEdildi")
+    {
+        <div class="alert alert-success">
+            <i class="fas fa-comment-dots me-2"></i>Ürünü teslim aldınız. Lütfen satıcıya yorum yapın.
+        </div>
+
+        <form asp-action="YorumYap" asp-controller="Satinal" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            <div class="mb-3">
+                <label for="puan" class="form-label">Puan (1-5)</label>
+                <input type="number" class="form-control" name="puan" min="1" max="5" required />
+            </div>
+
+            <div class="mb-3">
+                <label for="icerik" class="form-label">Yorum</label>
+                <textarea class="form-control" name="icerik" rows="3" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="fas fa-paper-plane me-2"></i> Yorumu Gönder
+            </button>
+        </form>
+    }
+    else if (durum == "Tamamlandi")
+    {
+        <div class="alert alert-success">
+            <i class="fas fa-check-circle me-2"></i>Kiralama işlemi başarıyla tamamlandı. Teşekkür ederiz!
+        </div>
+
+        <form asp-action="KiralamaSonlandir" asp-controller="Satinal" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            <div class="mb-3">
+                <label class="form-label">Teslim Görseli Yükle</label>
+                <input type="file" class="form-control" name="teslimGorsel" accept="image/*" required />
+            </div>
+
+            <button type="submit" class="btn btn-outline-primary w-100 mt-2">
+                <i class="fas fa-check-double me-2"></i> Kiralamayı Sonlandır
+            </button>
+        </form>
+    }
+
+</div>

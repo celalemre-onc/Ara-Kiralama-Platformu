@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satıcıyı Değerlendir - Kampüs Market</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4a89dc;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background-color: #fff;
+            border-bottom: 1px solid #f0f0f0;
+            padding: 20px 25px;
+        }
+        
+        .card-body {
+            padding: 30px;
+        }
+        
+        /* Ürün Özeti */
+        .product-summary {
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .product-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Satıcı Bilgileri */
+        .seller-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .seller-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 20px;
+            border: 3px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .seller-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .seller-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        /* Yıldız Derecelendirme */
+        .rating-stars {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .rating-stars .star {
+            font-size: 2rem;
+            color: #e0e0e0;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-right: 10px;
+        }
+        
+        .rating-stars .star:hover,
+        .rating-stars .star.active {
+            color: var(--warning);
+        }
+        
+        .rating-label {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-left: 15px;
+            color: #666;
+        }
+        
+        /* Form Elemanları */
+        .form-control {
+            border: 1px solid #e0e0e0;
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            background-color: #f8f9fa;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            background-color: #fff;
+            box-shadow: 0 0 0 0.2rem rgba(74, 137, 220, 0.15);
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            border-radius: 10px;
+            padding: 12px 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: #3b7ddb;
+            border-color: #3b7ddb;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 137, 220, 0.2);
+        }
+        
+        .btn-outline-secondary {
+            border-color: #e0e0e0;
+            color: #666;
+            border-radius: 10px;
+            padding: 12px 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline-secondary:hover {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        /* Başarı Mesajı */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .success-icon {
+            font-size: 5rem;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+        
+        .success-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--success);
+        }
+        
+        .success-text {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        /* Hızlı Değerlendirme Butonları */
+        .quick-rating-btn {
+            background-color: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 50px;
+            padding: 8px 15px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #666;
+            transition: all 0.2s;
+        }
+        
+        .quick-rating-btn:hover,
+        .quick-rating-btn.active {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+        
+        footer {
+            background-color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigasyon Çubuğu -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <button class="navbar-toggler me-2 border-0" type="button" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="logo-container me-2">
+                    <div class="logo-circle">
+                        <i class="fas fa-store text-white"></i>
+                    </div>
+                </div>
+                <span class="fw-bold text-primary">Kampüs<span class="text-dark">Market</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="index.html">
+                            <i class="fas fa-home me-1"></i> Ana Sayfa
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="categories.html">
+                            <i class="fas fa-th-large me-1"></i> Kategoriler
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="ilan-ekle.html">
+                            <i class="fas fa-plus-circle me-1"></i> İlan Ekle
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="hakkimizda.html">
+                            <i class="fas fa-info-circle me-1"></i> Hakkımızda
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="profile.html" class="btn btn-outline-primary me-2">
+                        <i class="fas fa-user me-1"></i> Profilim
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Ana İçerik -->
+    <div class="container mt-5 pt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4 class="mb-0">Satıcıyı Değerlendir</h4>
+                    </div>
+                    <div class="card-body">
+                        <!-- Değerlendirme Formu -->
+                        <div id="ratingForm">
+                            <!-- Ürün Özeti -->
+                            <div class="product-summary mb-4">
+                                <div class="d-flex">
+                                    <div class="product-image">
+                                        <img src="https://via.placeholder.com/150" alt="Ürün Görseli">
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-1">Wacom Grafik Tablet</h5>
+                                        <p class="text-muted mb-1">Elektronik > Bilgisayar Aksesuarları</p>
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-bold text-primary me-3">450 TL</span>
+                                            <span class="badge bg-success">Teslim Edildi</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Satıcı Bilgileri -->
+                            <div class="seller-info">
+                                <div class="seller-avatar">
+                                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Satıcı Profil Resmi">
+                                </div>
+                                <div>
+                                    <div class="seller-name">Ayşe Yılmaz</div>
+                                    <p class="text-muted mb-0">Bilgisayar Mühendisliği</p>
+                                </div>
+                            </div>
+                            
+                            <form id="reviewForm">
+                                <!-- Yıldız Derecelendirme -->
+                                <div class="mb-4">
+                                    <label class="form-label">Satıcıyı Puanlayın</label>
+                                    <div class="d-flex align-items-center">
+                                        <div class="rating-stars">
+                                            <i class="far fa-star star" data-rating="1"></i>
+                                            <i class="far fa-star star" data-rating="2"></i>
+                                            <i class="far fa-star star" data-rating="3"></i>
+                                            <i class="far fa-star star" data-rating="4"></i>
+                                            <i class="far fa-star star" data-rating="5"></i>
+                                        </div>
+                                        <span class="rating-label" id="ratingLabel">Henüz puanlanmadı</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Hızlı Değerlendirme Butonları -->
+                                <div class="mb-4">
+                                    <label class="form-label">Hızlı Değerlendirme</label>
+                                    <div>
+                                        <button type="button" class="quick-rating-btn">Hızlı Teslimat</button>
+                                        <button type="button" class="quick-rating-btn">Dürüst Satıcı</button>
+                                        <button type="button" class="quick-rating-btn">İyi İletişim</button>
+                                        <button type="button" class="quick-rating-btn">Ürün Tarif Edildiği Gibi</button>
+                                        <button type="button" class="quick-rating-btn">Zamanında Teslim</button>
+                                        <button type="button" class="quick-rating-btn">Yardımsever</button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Yorum Alanı -->
+                                <div class="mb-4">
+                                    <label for="reviewText" class="form-label">Yorumunuz (İsteğe Bağlı)</label>
+                                    <textarea class="form-control" id="reviewText" rows="4" placeholder="Satıcı ve alışveriş deneyiminiz hakkında düşüncelerinizi paylaşın..."></textarea>
+                                </div>
+                                
+                                <!-- Gizlilik Onayı -->
+                                <div class="mb-4 form-check">
+                                    <input type="checkbox" class="form-check-input" id="privacyConsent" required>
+                                    <label class="form-check-label" for="privacyConsent">
+                                        Değerlendirmemin ve kullanıcı adımın profilimde görüntülenmesini kabul ediyorum.
+                                    </label>
+                                </div>
+                                
+                                <!-- Butonlar -->
+                                <div class="d-flex justify-content-between mt-4">
+                                    <a href="siparis-durumu.html" class="btn btn-outline-secondary">
+                                        <i class="fas fa-arrow-left me-2"></i> Geri Dön
+                                    </a>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-paper-plane me-2"></i> Değerlendirmeyi Gönder
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Başarı Mesajı (Başlangıçta gizli) -->
+                        <div id="successMessage" class="success-message">
+                            <i class="fas fa-check-circle success-icon"></i>
+                            <div class="success-title">Değerlendirmeniz Gönderildi!</div>
+                            <p class="success-text">Geri bildiriminiz için teşekkür ederiz. Değerlendirmeniz satıcının profilinde görüntülenecektir.</p>
+                            <a href="profile.html" class="btn btn-primary">
+                                <i class="fas fa-home me-2"></i> Profilime Dön
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="mb-3">KampüsMarket</h5>
+                    <p class="small">Üniversite öğrencileri arasında güvenli ve kolay alışveriş platformu.</p>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                    <h5 class="mb-3">Hızlı Linkler</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="index.html" class="text-white text-decoration-none">Ana Sayfa</a></li>
+                        <li><a href="categories.html" class="text-white text-decoration-none">Kategoriler</a></li>
+                        <li><a href="ilan-ekle.html" class="text-white text-decoration-none">İlan Ver</a></li>
+                        <li><a href="hakkimizda.html" class="text-white text-decoration-none">Hakkımızda</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="mb-3">İletişim</h5>
+                    <ul class="list-unstyled small">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Üniversite Kampüsü, Merkez Bina</li>
+                        <li><i class="fas fa-phone me-2"></i> (0212) 123 45 67</li>
+                        <li><i class="fas fa-envelope me-2"></i> iletisim@kampusmarket.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 small">&copy; 2023 KampüsMarket. Tüm hakları saklıdır.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-white text-decoration-none me-3 small">Gizlilik Politikası</a>
+                    <a href="#" class="text-white text-decoration-none small">Kullanım Şartları</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Özel JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Yıldız derecelendirme sistemi
+            const stars = document.querySelectorAll('.star');
+            const ratingLabel = document.getElementById('ratingLabel');
+            let selectedRating = 0;
+            
+            const ratingTexts = [
+                'Henüz puanlanmadı',
+                'Kötü',
+                'Orta',
+                'İyi',
+                'Çok İyi',
+                'Mükemmel'
+            ];
+            
+            stars.forEach(star => {
+                star.addEventListener('click', function() {
+                    const rating = parseInt(this.getAttribute('data-rating'));
+                    selectedRating = rating;
+                    updateStars(rating);
+                    ratingLabel.textContent = ratingTexts[rating];
+                });
+                
+                star.addEventListener('mouseover', function() {
+                    const rating = parseInt(this.getAttribute('data-rating'));
+                    updateStars(rating);
+                });
+                
+                star.addEventListener('mouseout', function() {
+                    updateStars(selectedRating);
+                });
+            });
+            
+            function updateStars(rating) {
+                stars.forEach(star => {
+                    const starRating = parseInt(star.getAttribute('data-rating'));
+                    if (starRating <= rating) {
+                        star.classList.remove('far');
+                        star.classList.add('fas');
+                        star.classList.add('active');
+                    } else {
+                        star.classList.remove('fas');
+                        star.classList.add('far');
+                        star.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Hızlı değerlendirme butonları
+            const quickRatingBtns = document.querySelectorAll('.quick-rating-btn');
+            
+            quickRatingBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+            });
+            
+            // Form gönderimi
+            const reviewForm = document.getElementById('reviewForm');
+            const ratingForm = document.getElementById('ratingForm');
+            const successMessage = document.getElementById('successMessage');
+            
+            reviewForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (selectedRating === 0) {
+                    alert('Lütfen satıcıyı puanlayın.');
+                    return;
+                }
+                
+                // Form verilerini topla
+                const formData = {
+                    rating: selectedRating,
+                    comment: document.getElementById('reviewText').value,
+                    quickRatings: Array.from(document.querySelectorAll('.quick-rating-btn.active')).map(btn => btn.textContent)
+                };
+                
+                // Yükleme simülasyonu
+                const submitBtn = reviewForm.querySelector('button[type="submit"]');
+                const originalBtnText = submitBtn.innerHTML;
+                
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Gönderiliyor...';
+                
+                // 2 saniye sonra tamamlandı mesajı göster
+                setTimeout(function() {
+                    // Formu gizle ve başarı mesajını göster
+                    ratingForm.style.display = 'none';
+                    successMessage.style.display = 'block';
+                    
+                    // Sayfanın en üstüne kaydır
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html> 

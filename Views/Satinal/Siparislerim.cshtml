@@ -1,0 +1,87 @@
+﻿@model Proje406.Models.Kullanici
+
+@{
+    ViewData["Title"] = "Siparişlerim ve Satışlarım";
+}
+
+<div class="container py-5">
+    <h2 class="mb-4">Sipariş Yönetimi</h2>
+
+    <ul class="nav nav-tabs mb-4" id="siparisTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="siparislerim-tab" data-bs-toggle="tab" data-bs-target="#siparislerim" type="button" role="tab">🛒 Siparişlerim</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="satislarim-tab" data-bs-toggle="tab" data-bs-target="#satislarim" type="button" role="tab">📦 Satışlarım</button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="siparisTabContent">
+        <!-- Satın Aldıklarım -->
+        <div class="tab-pane fade show active" id="siparislerim" role="tabpanel">
+            @if (Model.AliciTalepleri.Any())
+            {
+                <div class="row row-cols-1 row-cols-md-2 g-4">
+                    @foreach (var talep in Model.AliciTalepleri)
+                    {
+                        <div class="col">
+                            <div class="card h-100 shadow-sm">
+                                <img src="@talep.Urun.ResimUrl" class="card-img-top" style="height: 180px; object-fit: cover;">
+                                <div class="card-body">
+                                    <h5 class="card-title">@talep.Urun.Isim</h5>
+                                    <p class="card-text">Durum: <span class="badge bg-secondary">@talep.Durum</span></p>
+                                    <a asp-controller="Satinal" asp-action="Detay" asp-route-id="@talep.Id" class="btn btn-outline-primary w-100">
+                                        Detaya Git
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p>Henüz satın alınmış bir ürününüz bulunmamaktadır.</p>
+            }
+        </div>
+
+        <!-- Sattıklarım -->
+        <div class="tab-pane fade" id="satislarim" role="tabpanel">
+            @if (Model.SaticiTalepleri.Any())
+            {
+                <div class="row row-cols-1 row-cols-md-2 g-4">
+                    @foreach (var talep in Model.SaticiTalepleri)
+                    {
+                        <div class="col">
+                            <div class="card h-100 shadow-sm">
+                                <img src="@talep.Urun.ResimUrl" class="card-img-top" style="height: 180px; object-fit: cover;">
+                                <div class="card-body">
+                                    <h5 class="card-title">@talep.Urun.Isim</h5>
+                                    <p class="card-text">Alıcı: @talep.Alici.Isim</p>
+                                    <p class="card-text">Durum: <span class="badge bg-warning">@talep.Durum</span></p>
+                                    @if (talep.Durum == "Bekliyor")
+                                    {
+                                        <form asp-action="SaticiOnayla" asp-controller="Satinal" method="post">
+                                            <input type="hidden" name="id" value="@talep.Id" />
+                                            <button class="btn btn-success w-100">Satışı Onayla</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <a asp-controller="Satinal" asp-action="SaticiPaneli" class="btn btn-outline-info w-100">
+                                            Satıcı Paneline Git
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p>Henüz satış yapılmış bir ürününüz bulunmamaktadır.</p>
+            }
+        </div>
+    </div>
+</div>

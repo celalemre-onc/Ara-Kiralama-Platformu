@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - KampüsMarket</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Özel CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigasyon Çubuğu -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="logo-container me-2">
+                    <div class="logo-circle">
+                        <i class="fas fa-store text-white"></i>
+                    </div>
+                </div>
+                <span class="fw-bold text-primary">Kampüs<span class="text-dark">Market</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="index.html">
+                            <i class="fas fa-home me-1"></i> Ana Sayfa
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="categories.html">
+                            <i class="fas fa-th-large me-1"></i> Kategoriler
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="#">
+                            <i class="fas fa-tag me-1"></i> Yeni İlanlar
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="#">
+                            <i class="fas fa-info-circle me-1"></i> Hakkımızda
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="dropdown">
+                        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="https://via.placeholder.com/40" alt="Profil Resmi" class="rounded-circle me-2" width="32" height="32">
+                            <span class="d-none d-sm-inline me-1">Ahmet Yılmaz</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item active" href="profile.html"><i class="fas fa-user me-2"></i>Profilim</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-list-alt me-2"></i>İlanlarım</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-heart me-2"></i>Favorilerim</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Ayarlar</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="login.html"><i class="fas fa-sign-out-alt me-2"></i>Çıkış Yap</a></li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn btn-primary ms-3">
+                        <i class="fas fa-plus-circle me-1"></i> İlan Ver
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profil Bölümü -->
+    <section class="profile-section py-5">
+        <div class="container py-5">
+            <div class="row">
+                <!-- Sol Sidebar -->
+                <div class="col-lg-3 mb-4 mb-lg-0">
+                    <div class="profile-sidebar bg-white p-4 rounded shadow-sm">
+                        <div class="text-center mb-4">
+                            <div class="profile-image-container mb-3">
+                                <img src="depositphotos_3379507-stock-photo-man-in-sunglasses.jpg" alt="Profil Resmi" class="rounded-circle img-thumbnail">
+                                <div class="edit-profile-image">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                            </div>
+                            <h5 class="mb-1">Ahmet Yılmaz</h5>
+                            <p class="text-muted mb-2">Bilgisayar Mühendisliği</p>
+                            <div class="user-rating">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star-half-alt text-warning"></i>
+                                <span class="ms-1">(4.5)</span>
+                            </div>
+                        </div>
+                        <div class="profile-stats d-flex justify-content-center gap-4 mb-4">
+                            <div class="text-center">
+                                <h6 class="mb-0">15</h6>
+                                <small class="text-muted">İlan</small>
+                            </div>
+                            <div class="text-center">
+                                <h6 class="mb-0">8</h6>
+                                <small class="text-muted">Satış</small>
+                            </div>
+                            <div class="text-center">
+                                <h6 class="mb-0">12</h6>
+                                <small class="text-muted">Alım</small>
+                            </div>
+                        </div>
+                        <div class="profile-menu">
+                            <nav class="nav flex-column">
+                                <a href="#" class="nav-link active py-2 px-3 rounded mb-2 d-flex align-items-center">
+                                    <i class="fas fa-user me-3"></i> Profil Bilgileri
+                                </a>
+                                <a href="#" class="nav-link py-2 px-3 rounded mb-2 d-flex align-items-center">
+                                    <i class="fas fa-list-alt me-3"></i> İlanlarım
+                                </a>
+                                <a href="#" class="nav-link py-2 px-3 rounded mb-2 d-flex align-items-center">
+                                    <i class="fas fa-heart me-3"></i> Favorilerim
+                                </a>
+                                <a href="#" class="nav-link py-2 px-3 rounded mb-2 d-flex align-items-center">
+                                    <i class="fas fa-comment me-3"></i> Mesajlarım
+                                </a>
+                                <a href="#" class="nav-link py-2 px-3 rounded d-flex align-items-center">
+                                    <i class="fas fa-cog me-3"></i> Hesap Ayarları
+                                </a>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sağ İçerik -->
+                <div class="col-lg-9">
+                    <div class="profile-content bg-white p-4 rounded shadow-sm">
+                        <h4 class="mb-4">Profil Bilgileri</h4>
+                        <form>
+                            <div class="row mb-3">
+                                <div class="col-md-6 mb-3 mb-md-0">
+                                    <label for="firstName" class="form-label">Ad</label>
+                                    <input type="text" class="form-control" id="firstName" value="Ahmet">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label">Soyad</label>
+                                    <input type="text" class="form-control" id="lastName" value="Yılmaz">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">E-posta</label>
+                                <input type="email" class="form-control" id="email" value="ahmet.yilmaz@example.com">
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Telefon</label>
+                                <input type="tel" class="form-control" id="phone" value="0555 123 4567">
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6 mb-3 mb-md-0">
+                                    <label for="studentId" class="form-label">Öğrenci Numarası</label>
+                                    <input type="text" class="form-control" id="studentId" value="2023123456">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="department" class="form-label">Bölüm</label>
+                                    <select class="form-select" id="department">
+                                        <option>Bilgisayar Mühendisliği</option>
+                                        <option>Elektrik-Elektronik Mühendisliği</option>
+                                        <option>Makine Mühendisliği</option>
+                                        <option>İşletme</option>
+                                        <option>Hukuk</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="bio" class="form-label">Hakkımda</label>
+                                <textarea class="form-control" id="bio" rows="3">Bilgisayar Mühendisliği 3. sınıf öğrencisiyim. Yazılım geliştirme ve mobil uygulama tasarımı ile ilgileniyorum.</textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">İletişim Tercihleri</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="emailNotif" checked>
+                                    <label class="form-check-label" for="emailNotif">
+                                        E-posta bildirimleri
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="smsNotif" checked>
+                                    <label class="form-check-label" for="smsNotif">
+                                        SMS bildirimleri
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <button type="button" class="btn btn-outline-secondary me-md-2">İptal</button>
+                                <button type="submit" class="btn btn-primary">Değişiklikleri Kaydet</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Aktif İlanlar -->
+                    <div class="active-listings bg-white p-4 rounded shadow-sm mt-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="mb-0">Aktif İlanlarım</h4>
+                            <a href="#" class="btn btn-sm btn-outline-primary">Tümünü Gör</a>
+                        </div>
+                        <div class="row g-3">
+                            <!-- İlan 1 -->
+                            <div class="col-md-6">
+                                <div class="card listing-card h-100">
+                                    <div class="row g-0">
+                                        <div class="col-4">
+                                            <img src="https://via.placeholder.com/100" class="img-fluid rounded-start h-100" alt="Ürün Resmi" style="object-fit: cover;">
+                                        </div>
+                                        <div class="col-8">
+                                            <div class="card-body p-2">
+                                                <h6 class="card-title mb-1">Calculus Ders Kitabı</h6>
+                                                <p class="card-text mb-1"><small class="text-primary fw-bold">120 TL</small></p>
+                                                <p class="card-text"><small class="text-muted">Yayınlanma: 10.05.2023</small></p>
+                                                <div class="listing-actions">
+                                                    <a href="#" class="btn btn-sm btn-outline-secondary me-1"><i class="fas fa-edit"></i></a>
+                                                    <a href="#" class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- İlan 2 -->
+                            <div class="col-md-6">
+                                <div class="card listing-card h-100">
+                                    <div class="row g-0">
+                                        <div class="col-4">
+                                            <img src="https://via.placeholder.com/100" class="img-fluid rounded-start h-100" alt="Ürün Resmi" style="object-fit: cover;">
+                                        </div>
+                                        <div class="col-8">
+                                            <div class="card-body p-2">
+                                                <h6 class="card-title mb-1">Bluetooth Kulaklık</h6>
+                                                <p class="card-text mb-1"><small class="text-primary fw-bold">250 TL</small></p>
+                                                <p class="card-text"><small class="text-muted">Yayınlanma: 05.05.2023</small></p>
+                                                <div class="listing-actions">
+                                                    <a href="#" class="btn btn-sm btn-outline-secondary me-1"><i class="fas fa-edit"></i></a>
+                                                    <a href="#" class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="mb-3">KampüsMarket</h5>
+                    <p>Üniversite öğrencileri arasında güvenli ve kolay alışveriş platformu.</p>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5 class="mb-3">Hızlı Linkler</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white text-decoration-none">Ana Sayfa</a></li>
+                        <li><a href="categories.html" class="text-white text-decoration-none">Kategoriler</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Yeni İlanlar</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Hakkımızda</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5 class="mb-3">Kategoriler</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="categories.html" class="text-white text-decoration-none">Ders Kitapları</a></li>
+                        <li><a href="categories.html" class="text-white text-decoration-none">Elektronik</a></li>
+                        <li><a href="categories.html" class="text-white text-decoration-none">Mobilya</a></li>
+                        <li><a href="categories.html" class="text-white text-decoration-none">Giyim</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5 class="mb-3">İletişim</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Üniversite Kampüsü, Merkez Bina</li>
+                        <li><i class="fas fa-phone me-2"></i> (0212) 123 45 67</li>
+                        <li><i class="fas fa-envelope me-2"></i> iletisim@kampusmarket.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2023 KampüsMarket. Tüm hakları saklıdır.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-white text-decoration-none me-3">Gizlilik Politikası</a>
+                    <a href="#" class="text-white text-decoration-none">Kullanım Şartları</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

@@ -1,0 +1,175 @@
+﻿@model IEnumerable<Proje406.Models.Urun>
+@{
+    ViewData["Title"] = "Home Page";
+    var kullaniciId = Context.Session.GetInt32("KullaniciId");
+    var arama = ViewBag.Arama as string;
+}
+<!-- Hero Bölümü -->
+<section class="hero-section py-5">
+    <div class="container">
+        <div class="row align-items-center py-5 mt-4">
+            <div class="col-lg-6 pe-lg-5">
+                <h1 class="display-4 fw-bold mb-3 text-primary">RentCar ile Araç Kiralama Artık Daha Kolay!</h1>
+                <p class="lead mb-4">Hayalinizdeki Araç Bir Tık Uzağınızda.</p>
+
+                <!-- Arama Kutusu -->
+                <form method="get" action="/Home/Index#sonuclar" class="search-box mb-4">
+                    <div class="input-group">
+                        <input type="text" name="arama" value="@arama" class="form-control form-control-lg" placeholder="Ne arıyorsun?">
+                        <button class="btn btn-primary btn-lg" type="submit">
+                            <i class="fas fa-search"></i> Ara
+                        </button>
+                    </div>
+                </form>
+
+                <!-- İlan Ver Butonu -->
+                <div class="cta-buttons">
+                    <a href="@Url.Action("NasilCalisir","Home")" class="btn btn-outline-primary me-2">
+                        <i class="fas fa-info-circle me-1"></i> Nasıl Çalışır?
+                    </a>
+                    <a href="@Url.Action(kullaniciId == null ? "Login" : "UrunEkle", "Auth")" class="btn btn-primary">
+                        <i class="fas fa-plus-circle me-1"></i> İlan Ver
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-6 mt-5 mt-lg-0">
+                <div class="hero-image-wrapper">
+                    <div class="hero-pattern"></div>
+                    <div class="hero-image-container">
+                        <img src="~/image2.jpg" alt="Kampüs Alışveriş" class="img-fluid rounded">
+                    </div>
+                    <div class="hero-badge">
+                        <span>Kullanıcıdan</span>
+                        <span>Kullanıcıya</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Kategoriler -->
+<section class="categories-section py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Kategoriler</h2>
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="category-card text-center p-3 bg-white rounded shadow-sm">
+                    <div class="icon-wrapper mb-3">
+                        <i class="fas fa-car fa-2x text-primary"></i>
+                    </div>
+                    <h5>Otomobiller</h5>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="category-card text-center p-3 bg-white rounded shadow-sm">
+                    <div class="icon-wrapper mb-3">
+                        <i class="fas fa-bicycle fa-2x text-primary"></i>
+                    </div>
+                    <h5>Bisikletler</h5>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="category-card text-center p-3 bg-white rounded shadow-sm">
+                    <div class="icon-wrapper mb-3">
+                        <i class="fas fa-ship fa-2x text-primary"></i>
+                    </div>
+                    <h5>Yatlar</h5>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="category-card text-center p-3 bg-white rounded shadow-sm">
+                    <div class="icon-wrapper mb-3">
+                        <i class="fas fa-motorcycle fa-2x text-primary"></i>
+                    </div>
+                    <h5>Motosikletler</h5>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <a href="#" class="btn btn-primary">Tüm Kategorileri Gör</a>
+        </div>
+    </div>
+</section>
+<!-- Yeni İlanlar -->
+<section id="sonuclar" class="featured-products py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">
+            @(string.IsNullOrEmpty(arama) ? "Yeni İlanlar" : $"“{arama}” için Sonuçlar")
+        </h2>
+
+        <div class="row g-4">
+            @if (Model.Any())
+            {
+                foreach (var urun in Model)
+                {
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card product-card h-100">
+                            <img src="@urun.ResimUrl" class="card-img-top" alt="@urun.Isim">
+                            <div class="card-body">
+                                <h5 class="card-title">@urun.Isim</h5>
+                                <p class="card-text text-muted">@urun.Aciklama</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="price fw-bold">@urun.Fiyat.ToString("N2") TL</span>
+                                    <span class="location"><i class="fas fa-map-marker-alt"></i> @urun.Konum.Ad</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-white">
+                                <a href="@Url.Action("UrunDetay", "Urun", new { id = urun.Id })" class="btn btn-outline-primary w-100">İncele</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12">
+                    <p class="text-center text-muted">Hiç ürün bulunamadı.</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+
+<!-- Services Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Hizmetlerimiz</h2>
+            <p class="section-subtitle">Size özel ek hizmetlerimiz</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="text-center p-4">
+                    <div class="mb-4">
+                        <i class="fas fa-user-tie fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="mb-3">Şoförlü Araç</h5>
+                    <p class="text-muted">Deneyimli şoförlerimizle güvenli ve konforlu yolculuk yapın.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="text-center p-4">
+                    <div class="mb-4">
+                        <i class="fas fa-map-marked-alt fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="mb-3">Teslimat Hizmeti</h5>
+                    <p class="text-muted">Aracınızı istediğiniz adrese teslim ediyor, aldığımız yerde teslim alıyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="text-center p-4">
+                    <div class="mb-4">
+                        <i class="fas fa-tools fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="mb-3">Ekstra Aksesuarlar</h5>
+                    <p class="text-muted">Bebek koltuğu, kask, balık tutma malzemeleri gibi ek aksesuarlar.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

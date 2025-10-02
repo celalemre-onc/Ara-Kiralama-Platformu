@@ -1,0 +1,54 @@
+﻿@model Proje406.Models.KiralamaTalebi
+@{
+    ViewData["Title"] = "Kiralama Yönetimi";
+}
+
+<section class="container py-5 mt-5">
+    <h2 class="mb-4 text-center">Kiralama Yönetimi</h2>
+
+    <div class="row g-4">
+        <!-- Ürün Bilgileri -->
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                @if (!string.IsNullOrEmpty(Model.Urun.ResimUrl))
+                {
+                    <img src="@Model.Urun.ResimUrl" class="card-img-top img-fluid rounded" style="max-height: 300px; object-fit: cover;" />
+                }
+
+                <div class="card-body">
+                    <h4 class="card-title">@Model.Urun.Isim</h4>
+                    <p class="text-muted">@Model.Urun.Kategori</p>
+                    <p class="mb-2"><strong>Konum:</strong> @Model.Urun.Konum.Ad</p>
+                    <p class="mb-2"><strong>Fiyat:</strong> @Model.Urun.Fiyat.ToString("C")</p>
+                    <p class="mb-2"><strong>Durum:</strong> @Model.Urun.Durum</p>
+                    <p class="mb-2"><strong>Eklenme Tarihi:</strong> @Model.Urun.EklenmeTarihi.ToShortDateString()</p>
+                    <p class="mb-0"><strong>Açıklama:</strong><br />@Model.Urun.Aciklama</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Yönetim Paneli -->
+        <div class="col-md-6">
+            <!-- Kiralama Bilgisi -->
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Kiralama Bilgileri</h5>
+                   
+                    <p>
+                        <strong>Kilit Durumu:</strong>
+                        <span class="badge bg-@(Model.KilitAcikMi ? "success" : "secondary")">
+                            @(Model.KilitAcikMi ? "AÇIK" : "KAPALI")
+                        </span>
+                    </p>
+
+                    <form method="post" asp-action="@(Model.KilitAcikMi ? "KilitKapat" : "KilitAc")" asp-route-id="@Model.Id">
+                        <button class="btn btn-@(Model.KilitAcikMi ? "warning" : "success") w-100 mt-2">
+                            <i class="fas fa-lock me-1"></i> @(Model.KilitAcikMi ? "Kilit Kapat" : "Kilit Aç")
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

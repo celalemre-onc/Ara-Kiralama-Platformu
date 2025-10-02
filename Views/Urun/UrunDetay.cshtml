@@ -1,0 +1,133 @@
+﻿@model Proje406.Models.Urun
+@{
+    ViewData["Title"] = Model.Isim;
+}
+
+<section class="product-detail-section py-5">
+    <div class="container py-5">
+        @if (TempData["Hata"] != null)
+        {
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                <i class="fas fa-exclamation-triangle me-2"></i> @TempData["Hata"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+            </div>
+        }
+
+        <div class="row g-5 align-items-start">
+            <!-- Ürün Görseli -->
+            <div class="col-lg-6">
+                <div class="position-relative rounded overflow-hidden shadow-sm">
+                    <div class="badge bg-@((ViewBag.KiradaMi == true) ? "danger" : "success") position-absolute top-0 end-0 m-3 fs-6">
+                        @(ViewBag.KiradaMi == true ? "Kirada" : "Müsait")
+                    </div>
+                    <img src="@Model.ResimUrl" alt="@Model.Isim" class="img-fluid w-100" style="object-fit: cover; max-height: 400px;" />
+                </div>
+            </div>
+
+            <!-- Ürün Bilgileri -->
+            <div class="col-lg-6">
+                <div class="bg-white p-4 rounded shadow-sm">
+                    <h1 class="display-6 fw-bold mb-3">@Model.Isim</h1>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="badge bg-primary">@Model.Kategori</span>
+                        <span class="text-muted">İlan Tarihi: @Model.EklenmeTarihi.ToString("dd.MM.yyyy")</span>
+                    </div>
+                    <h2 class="text-success fw-bold mb-4">@Model.Fiyat.ToString("N2") TL</h2>
+
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt text-primary me-2"></i><strong>Konum:</strong> @Model.Konum.Ad</li>
+                        <li><i class="fas fa-box text-primary me-2"></i><strong>Durum:</strong> @(ViewBag.KiradaMi == true ? "Kirada" : "Müsait")</li>
+                    </ul>
+
+                    <h5 class="mt-4">Açıklama</h5>
+                    <p class="text-muted">@Model.Aciklama</p>
+
+                    <!-- Satıcı Bilgileri -->
+                    <div class="bg-light p-3 rounded mt-4">
+                        <h5 class="mb-3">Satıcı Bilgileri</h5>
+                        <div class="d-flex align-items-center">
+                            <img src="@(!string.IsNullOrEmpty(Model.Kullanici?.ProfilResmi) ? Model.Kullanici.ProfilResmi : "/images/default-profile.png")" alt="Satıcı" class="rounded-circle me-3" style="width: 50px; height: 50px; object-fit: cover;" />
+                            <div>
+                                <h6 class="mb-1">@Model.Kullanici.Isim @Model.Kullanici.Soyisim</h6>
+                                <div class="d-flex gap-2">
+                                    <a asp-controller="Auth" asp-action="KullaniciProfili" asp-route-id="@Model.Kullanici.Id" class="btn btn-sm btn-outline-primary">Profili Görüntüle</a>
+                                    <a asp-controller="Chat" asp-action="Sohbet" asp-route-aliciId="@Model.Kullanici.Id" class="btn btn-sm btn-primary"><i class="fas fa-comment-dots me-1"></i> Mesaj Gönder</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kiralama Durumu -->
+                    @if (ViewBag.KiradaMi == true)
+                    {
+                        <div class="alert alert-danger mt-4">
+                            <i class="fas fa-ban me-2"></i> Bu araç şu anda kiradadır. Kiralama işlemi yapılamaz.
+                        </div>
+                    }
+                    else
+                    {
+                        <form asp-action="SatinAl" asp-controller="Satinal" method="post">
+                            <input type="hidden" name="urunId" value="@Model.Id" />
+
+                            <!-- Ek Hizmetler Buraya Eklendi -->
+                            @if (ViewBag.EkHizmetler is List<Proje406.Models.EkHizmet> hizmetler && hizmetler.Any())
+                            {
+                                <div class="mt-4">
+                                    <h5>Ek Hizmetler</h5>
+                                    <div class="form-check">
+                                        @foreach (var hizmet in hizmetler)
+                                        {
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" name="secilenEkHizmetler" value="@hizmet.Id" id="hizmet_@hizmet.Id" />
+                                                <label class="form-check-label" for="hizmet_@hizmet.Id">
+                                                    @hizmet.HizmetAdi - <span class="text-muted">@hizmet.Fiyat.ToString("N2") TL</span>
+                                                </label>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+
+                            <button type="submit" class="btn btn-success w-100 mt-3">
+                                <i class="fas fa-calendar-check me-2"></i> Kirala
+                            </button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Benzer Ürünler -->
+        <div class="mt-5">
+            <h3 class="mb-4">Benzer Ürünler</h3>
+            <div class="row g-4">
+                @if (ViewBag.BenzerUrunler is List<Proje406.Models.Urun> benzerler && benzerler.Any())
+                {
+                    foreach (var urun in benzerler)
+                    {
+                        <div class="col-lg-3 col-md-6">
+                            <div class="card h-100">
+                                <img src="@urun.ResimUrl" class="card-img-top" alt="@urun.Isim" style="height: 200px; object-fit: cover;" />
+                                <div class="card-body">
+                                    <h5 class="card-title">@urun.Isim</h5>
+                                    <p class="card-text text-muted">@(urun.Aciklama?.Length > 50 ? urun.Aciklama.Substring(0, 50) + "..." : urun.Aciklama)</p>
+                                    <div class="d-flex justify-content-between">
+                                        <span class="fw-bold">@urun.Fiyat.ToString("N2") TL</span>
+                                        <small class="text-muted"><i class="fas fa-map-marker-alt me-1"></i>@urun.Konum</small>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-white border-top-0">
+                                    <a href="@Url.Action("UrunDetay", "Urun", new { id = urun.Id })" class="btn btn-outline-primary w-100">İncele</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12 text-muted">Benzer ürün bulunamadı.</div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

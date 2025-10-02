@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün Detayı - KampüsMarket</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Özel CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigasyon Çubuğu -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="logo-container me-2">
+                    <div class="logo-circle">
+                        <i class="fas fa-store text-white"></i>
+                    </div>
+                </div>
+                <span class="fw-bold text-primary">Kampüs<span class="text-dark">Market</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="index.html">
+                            <i class="fas fa-home me-1"></i> Ana Sayfa
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="#">
+                            <i class="fas fa-th-large me-1"></i> Kategoriler
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="#">
+                            <i class="fas fa-tag me-1"></i> Yeni İlanlar
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="#">
+                            <i class="fas fa-info-circle me-1"></i> Hakkımızda
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="login.html" class="btn btn-outline-primary me-2">
+                        <i class="fas fa-sign-in-alt me-1"></i> Giriş Yap
+                    </a>
+                    <a href="register.html" class="btn btn-primary">
+                        <i class="fas fa-user-plus me-1"></i> Kayıt Ol
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Ürün Detay Bölümü -->
+    <section class="product-detail-section py-5">
+        <div class="container py-5">
+       
+            
+            <div class="row">
+                <!-- Ürün Görseli -->
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="product-image-container">
+                        <div class="badge bg-success position-absolute top-0 end-0 m-3 fs-6">Az Kullanılmış</div>
+                        <img src="https://via.placeholder.com/600x400" alt="Grafik Tablet" class="img-fluid rounded">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ürün Bilgileri -->
+                <div class="col-lg-6">
+                    <div class="product-info">
+                        <h1 class="product-title mb-2">Wacom Grafik Tablet</h1>
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge bg-primary me-2">Elektronik</span>
+                            <span class="text-muted"><i class="fas fa-eye me-1"></i> 120 görüntülenme</span>
+                            <span class="ms-auto text-muted">İlan Tarihi: 15.05.2023</span>
+                        </div>
+                        
+                        <h2 class="product-price text-primary mb-3">450 TL</h2>
+                        
+                        <div class="product-details mb-4">
+                            <div class="row">
+                                <div class="col-md-6 mb-2">
+                                    <div class="detail-item">
+                                        <span class="detail-label"><i class="fas fa-map-marker-alt text-primary me-2"></i> Konum:</span>
+                                        <span class="detail-value">Doğu Kampüs</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <div class="detail-item">
+                                        <span class="detail-label"><i class="fas fa-box text-primary me-2"></i> Durum:</span>
+                                        <span class="detail-value">Az Kullanılmış</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <div class="detail-item">
+                                        <span class="detail-label"><i class="fas fa-tag text-primary me-2"></i> Marka:</span>
+                                        <span class="detail-value">Wacom</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <div class="detail-item">
+                                        <span class="detail-label"><i class="fas fa-calendar-alt text-primary me-2"></i> Alım Tarihi:</span>
+                                        <span class="detail-value">01.01.2023</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-description mb-4">
+                            <h5>Açıklama</h5>
+                            <p>Wacom marka, az kullanılmış, kutulu grafik tablet. Dijital çizim ve tasarım dersleri için ideal. Tüm parçaları eksiksiz ve çalışır durumda. Kutusunda, orijinal kalemi ve USB kablosu ile birlikte verilecektir.</p>
+                            <p>Teknik özellikleri: 1024 basınç seviyesi, 6x4 inç çalışma alanı, USB bağlantı.</p>
+                        </div>
+                        
+                        <!-- Satıcı Bilgileri -->
+                        <div class="seller-info bg-light p-3 rounded mb-4">
+                            <h5 class="mb-3">Satıcı Bilgileri</h5>
+                            <div class="d-flex align-items-center">
+                                <div class="seller-avatar me-3">
+                                    <img src="https://via.placeholder.com/50" alt="Satıcı Profil Resmi" class="rounded-circle">
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Ahmet Yılmaz</h6>
+                                    <p class="text-muted mb-1">Bilgisayar Mühendisliği</p>
+                                    <div class="seller-rating mb-2">
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star-half-alt text-warning"></i>
+                                        <span class="ms-1">(4.5)</span>
+                                    </div>
+                                    <a href="profile.html" class="btn btn-sm btn-outline-primary">Profili Görüntüle</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-actions">
+                            <button class="btn btn-primary btn-lg w-100 mb-2">
+                                <i class="fas fa-comment-dots me-2"></i> Satıcı ile İletişime Geç
+                            </button>
+                            <div class="d-flex">
+                                <button class="btn btn-outline-primary me-2 flex-grow-1">
+                                    <i class="fas fa-heart me-1"></i> Favorilere Ekle
+                                </button>
+                                <button class="btn btn-outline-danger flex-grow-1">
+                                    <i class="fas fa-flag me-1"></i> Rapor Et
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Benzer Ürünler -->
+            <div class="similar-products mt-5">
+                <h3 class="mb-4">Benzer Ürünler</h3>
+                <div class="row g-4">
+                    <!-- Benzer Ürün 1 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card product-card h-100">
+                            <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Ürün Resmi">
+                            <div class="card-body">
+                                <h5 class="card-title">Grafik Tablet Kalemi</h5>
+                                <p class="card-text text-muted">Wacom grafik tabletler için yedek kalem.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="price fw-bold">150 TL</span>
+                                    <span class="location"><i class="fas fa-map-marker-alt"></i> Merkez Kampüs</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-white">
+                                <a href="product-detail.html" class="btn btn-outline-primary w-100">İncele</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Benzer Ürün 2 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card product-card h-100">
+                            <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Ürün Resmi">
+                            <div class="card-body">
+                                <h5 class="card-title">Taşınabilir Harddisk</h5>
+                                <p class="card-text text-muted">1TB kapasiteli, USB 3.0 bağlantılı harici disk.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="price fw-bold">400 TL</span>
+                                    <span class="location"><i class="fas fa-map-marker-alt"></i> Batı Kampüs</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-white">
+                                <button class="btn btn-outline-primary w-100">İncele</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Benzer Ürün 3 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card product-card h-100">
+                            <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Ürün Resmi">
+                            <div class="card-body">
+                                <h5 class="card-title">Laptop Standı</h5>
+                                <p class="card-text text-muted">Ayarlanabilir yükseklik, soğutucu fanlı laptop standı.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="price fw-bold">120 TL</span>
+                                    <span class="location"><i class="fas fa-map-marker-alt"></i> Merkez Kampüs</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-white">
+                                <button class="btn btn-outline-primary w-100">İncele</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Benzer Ürün 4 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card product-card h-100">
+                            <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Ürün Resmi">
+                            <div class="card-body">
+                                <h5 class="card-title">Bluetooth Mouse</h5>
+                                <p class="card-text text-muted">Ergonomik tasarımlı, şarj edilebilir kablosuz mouse.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="price fw-bold">150 TL</span>
+                                    <span class="location"><i class="fas fa-map-marker-alt"></i> Doğu Kampüs</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-white">
+                                <button class="btn btn-outline-primary w-100">İncele</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="mb-3">KampüsMarket</h5>
+                    <p>Üniversite öğrencileri arasında güvenli ve kolay alışveriş platformu.</p>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5 class="mb-3">Hızlı Linkler</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white text-decoration-none">Ana Sayfa</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Kategoriler</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Yeni İlanlar</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Hakkımızda</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5 class="mb-3">Kategoriler</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">Ders Kitapları</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Elektronik</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Mobilya</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Giyim</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5 class="mb-3">İletişim</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Üniversite Kampüsü, Merkez Bina</li>
+                        <li><i class="fas fa-phone me-2"></i> (0212) 123 45 67</li>
+                        <li><i class="fas fa-envelope me-2"></i> iletisim@kampusmarket.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2023 KampüsMarket. Tüm hakları saklıdır.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-white text-decoration-none me-3">Gizlilik Politikası</a>
+                    <a href="#" class="text-white text-decoration-none">Kullanım Şartları</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

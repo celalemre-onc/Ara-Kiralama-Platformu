@@ -1,0 +1,408 @@
+﻿
+body {
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+.hero-how-it-works {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    display: flex;
+    align-items: center;
+    position: relative;
+    color: white;
+    padding-top: 80px;
+}
+
+    .hero-how-it-works::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1.5" fill="rgba(255,255,255,0.1)"/></svg>');
+        animation: float 20s ease-in-out infinite;
+    }
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-bottom: 3rem;
+    line-height: 1.6;
+}
+
+.step-section {
+    padding: 6rem 0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.step-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    padding: 2rem;
+    margin: 1.2rem 0;
+    background: white;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    border: 1px solid rgba(102, 126, 234, 0.1);
+    transition: all 0.3s ease;
+}
+
+    .step-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .step-container:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 35px rgba(102, 126, 234, 0.15);
+    }
+
+.step-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+}
+
+.step-description {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.step-features {
+    list-style: none;
+    padding: 0;
+}
+
+    .step-features li {
+        padding: 0.5rem 0;
+        display: flex;
+        align-items: center;
+        font-size: 1.1rem;
+        color: #555;
+    }
+
+        .step-features li i {
+            color: #667eea;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+
+.timeline-section {
+    padding: 6rem 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    position: relative;
+}
+
+    .timeline-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="0,0 100,0 80,100 0,80" fill="rgba(255,255,255,0.05)"/></svg>');
+    }
+
+.timeline-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: rgba(255,255,255,0.3);
+    transform: translateX(-50%);
+}
+
+.timeline-event {
+    position: relative;
+    margin: 3rem 0;
+    opacity: 0;
+    transform: translateY(50px);
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+    .timeline-event:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    .timeline-event:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .timeline-event:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    .timeline-event:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+
+    .timeline-event:nth-child(5) {
+        animation-delay: 0.5s;
+    }
+
+.timeline-content {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 2.5rem;
+    position: relative;
+    width: 45%;
+}
+
+.timeline-event:nth-child(odd) .timeline-content {
+    margin-left: auto;
+    margin-right: 5%;
+}
+
+.timeline-event:nth-child(even) .timeline-content {
+    margin-right: auto;
+    margin-left: 5%;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.3);
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.1);
+}
+
+.benefits-section {
+    padding: 6rem 0;
+    background: #f8f9fa;
+}
+
+.benefit-card {
+    background: white;
+    border-radius: 25px;
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(102, 126, 234, 0.1);
+    height: 100%;
+}
+
+    .benefit-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 50px rgba(102, 126, 234, 0.2);
+    }
+
+.benefit-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+    color: white;
+    font-size: 2rem;
+}
+
+.cta-section {
+    background: linear-gradient(120deg, #4f8cff 0%, #6a82fb 100%);
+    padding: 6rem 0;
+    color: white;
+    text-align: center;
+    position: relative;
+}
+
+    .cta-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1.5" fill="rgba(255,255,255,0.1)"/></svg>');
+    }
+
+.btn-cta {
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    margin: 0.5rem;
+}
+
+    .btn-cta:hover {
+        background: rgba(255,255,255,0.3);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        color: white;
+    }
+
+/* Animations */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+
+    100% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.step-container {
+    opacity: 0;
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+    .step-container:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    .step-container:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .step-container:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    .step-container:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+
+    .step-container:nth-child(5) {
+        animation-delay: 0.5s;
+    }
+
+    .step-container:nth-child(6) {
+        animation-delay: 0.6s;
+    }
+
+    .step-container:nth-child(7) {
+        animation-delay: 0.7s;
+    }
+
+    .step-container:nth-child(8) {
+        animation-delay: 0.8s;
+    }
+
+    .step-container:nth-child(9) {
+        animation-delay: 0.9s;
+    }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .step-container {
+        padding: 1.5rem;
+        margin: 1rem 0;
+    }
+
+    .step-title {
+        font-size: 1.25rem;
+    }
+
+    .step-description {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-title {
+        font-size: 2rem;
+        line-height: 1.3;
+    }
+
+    .step-container {
+        padding: 1.2rem;
+        margin: 0.8rem 0;
+    }
+
+    .step-title {
+        font-size: 1.2rem;
+    }
+
+    .step-description {
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+}
+
+

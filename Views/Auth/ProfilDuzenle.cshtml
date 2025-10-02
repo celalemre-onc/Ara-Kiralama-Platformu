@@ -1,0 +1,87 @@
+﻿@model Proje406.Models.Kullanici
+@{
+    ViewData["Title"] = "Profil";
+}
+
+<section class="profile-section py-5">
+    <div class="container py-5">
+        <div class="row">
+            <!-- Sol Sidebar -->
+            <div class="col-lg-3 mb-4 mb-lg-0">
+                <div class="profile-sidebar bg-white p-4 rounded shadow-sm">
+                    <div class="text-center mb-4">
+                        <div class="profile-image-container mb-3">
+                            <img src="@(!string.IsNullOrEmpty(Model.ProfilResmi) ? Model.ProfilResmi : "/img/default-profile.jpg")"
+                                 alt="Profil Resmi" class="rounded-circle img-thumbnail"
+                                 style="width: 120px; height: 120px; object-fit: cover;">
+                        </div>
+                        <h5 class="mb-1">@Model.Isim @Model.Soyisim</h5>
+                       
+
+                    </div>
+                    <div class="profile-stats d-flex justify-content-center gap-4 mb-4">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Sağ İçerik -->
+            <div class="col-lg-9">
+                <div class="profile-content bg-white p-4 rounded shadow-sm">
+                    <h4 class="mb-4">Profil Bilgileri</h4>
+                    @if (ViewBag.Basarili != null)
+                    {
+                        <div class="alert alert-success  text-center mb-3">
+                            @ViewBag.Basarili
+                        </div>
+                    }
+
+                    <form method="post" asp-action="ProfilDuzenle" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(model => model.Id)
+                        <div class="row mb-3">
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <label for="Isim" class="form-label">Ad</label>
+                                <input type="text" name="Isim" class="form-control" id="Isim" value="@Model.Isim">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="Soyisim" class="form-label">Soyad</label>
+                                <input type="text" name="Soyisim" class="form-control" id="Soyisim" value="@Model.Soyisim">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="Email" class="form-label">E-posta</label>
+                            <input type="email" name="Email" class="form-control" id="Email" value="@Model.Email">
+                        </div>
+                        <div class="mb-3">
+                            <label for="Telefon" class="form-label">Telefon</label>
+                            <input type="tel" name="Telefon" class="form-control" id="Telefon" value="@Model.Telefon">
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <label for="OgrenciNo" class="form-label">TC No</label>
+                                <input type="text" name="OgrenciNo" class="form-control" id="OgrenciNo" value="@Model.TcNo">
+                            </div>
+                            
+                        </div>
+                        <div class="mb-3">
+                            <label for="Hakkinda" class="form-label">Hakkımda</label>
+                            <textarea name="Hakkinda" class="form-control" id="Hakkinda" rows="3">@Model.Hakkinda</textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="ProfilResmi" class="form-label">Profil Resmi</label>
+                            <input type="file" name="profilResmi" class="form-control" id="ProfilResmi" />
+                        </div>
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="reset" class="btn btn-outline-secondary me-md-2">İptal</button>
+                            <button type="submit" class="btn btn-primary">Değişiklikleri Kaydet</button>
+                        </div>
+                    </form>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</section>

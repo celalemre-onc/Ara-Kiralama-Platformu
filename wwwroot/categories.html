@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kategoriler - KampüsMarket</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Özel CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigasyon Çubuğu (Giriş Yapmış Kullanıcı İçin) -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="logo-container me-2">
+                    <div class="logo-circle">
+                        <i class="fas fa-store text-white"></i>
+                    </div>
+                </div>
+                <span class="fw-bold text-primary">Kampüs<span class="text-dark">Market</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="index.html">
+                            <i class="fas fa-home me-1"></i> Ana Sayfa
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active px-3" href="categories.html">
+                            <i class="fas fa-th-large me-1"></i> Kategoriler
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="yeni-ilanlar.html">
+                            <i class="fas fa-tag me-1"></i> Yeni İlanlar
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="#">
+                            <i class="fas fa-info-circle me-1"></i> Hakkımızda
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="dropdown">
+                        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="https://via.placeholder.com/40" alt="Profil Resmi" class="rounded-circle me-2" width="32" height="32">
+                            <span class="d-none d-sm-inline me-1">Ahmet Yılmaz</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profilim</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-list-alt me-2"></i>İlanlarım</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-heart me-2"></i>Favorilerim</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Ayarlar</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="login.html"><i class="fas fa-sign-out-alt me-2"></i>Çıkış Yap</a></li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn btn-primary ms-3">
+                        <i class="fas fa-plus-circle me-1"></i> İlan Ver
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Kategoriler Başlık Bölümü -->
+    <section class="categories-header py-5 bg-light">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h1 class="display-4 fw-bold mb-3">Kategoriler</h1>
+                    <p class="lead mb-4">İhtiyacınız olan ürünleri kategorilere göre keşfedin</p>
+                    <div class="search-box mb-4">
+                        <div class="input-group">
+                            <input type="text" class="form-control form-control-lg" placeholder="Kategori ara...">
+                            <button class="btn btn-primary btn-lg" type="button">
+                                <i class="fas fa-search"></i> Ara
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ana Kategoriler -->
+    <section class="main-categories py-5">
+        <div class="container">
+            <h2 class="section-title mb-4">Ana Kategoriler</h2>
+            <div class="row g-4">
+                <!-- Kategori 1 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <a href="#" class="text-decoration-none">
+                        <div class="category-card h-100 p-4 text-center">
+                            <div class="icon-wrapper mb-3">
+                                <i class="fas fa-book fa-2x text-primary"></i>
+                            </div>
+                            <h4 class="category-title">Ders Kitapları</h4>
+                            <p class="text-muted">Ders kitapları, notlar ve akademik kaynaklar</p>
+                            <span class="badge bg-primary">250+ ürün</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Kategori 2 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <a href="#" class="text-decoration-none">
+                        <div class="category-card h-100 p-4 text-center">
+                            <div class="icon-wrapper mb-3">
+                                <i class="fas fa-laptop fa-2x text-primary"></i>
+                            </div>
+                            <h4 class="category-title">Elektronik</h4>
+                            <p class="text-muted">Bilgisayarlar, telefonlar ve diğer elektronik cihazlar</p>
+                            <span class="badge bg-primary">180+ ürün</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Kategori 3 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <a href="#" class="text-decoration-none">
+                        <div class="category-card h-100 p-4 text-center">
+                            <div class="icon-wrapper mb-3">
+                                <i class="fas fa-couch fa-2x text-primary"></i>
+                            </div>
+                            <h4 class="category-title">Mobilya</h4>
+                            <p class="text-muted">Ev ve yurt mobilyaları, dekorasyon ürünleri</p>
+                            <span class="badge bg-primary">120+ ürün</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Kategori 4 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <a href="#" class="text-decoration-none">
+                        <div class="category-card h-100 p-4 text-center">
+                            <div class="icon-wrapper mb-3">
+                                <i class="fas fa-tshirt fa-2x text-primary"></i>
+                            </div>
+                            <h4 class="category-title">Giyim</h4>
+                            <p class="text-muted">Kıyafetler, ayakkabılar ve aksesuarlar</p>
+                            <span class="badge bg-primary">200+ ürün</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Kategori 5 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <a href="#" class="text-decoration-none">
+                        <div class="category-card h-100 p-4 text-center">
+                            <div class="icon-wrapper mb-3">
+                                <i class="fas fa-bicycle fa-2x text-primary"></i>
+                            </div>
+                            <h4 class="category-title">Spor & Hobi</h4>
+                            <p class="text-muted">Spor ekipmanları, müzik aletleri ve hobi malzemeleri</p>
+                            <span class="badge bg-primary">150+ ürün</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Kategori 6 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <a href="#" class="text-decoration-none">
+                        <div class="category-card h-100 p-4 text-center">
+                            <div class="icon-wrapper mb-3">
+                                <i class="fas fa-utensils fa-2x text-primary"></i>
+                            </div>
+                            <h4 class="category-title">Mutfak Eşyaları</h4>
+                            <p class="text-muted">Pişirme gereçleri, tabaklar ve mutfak aletleri</p>
+                            <span class="badge bg-primary">100+ ürün</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Kategori 7 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <a href="#" class="text-decoration-none">
+                        <div class="category-card h-100 p-4 text-center">
+                            <div class="icon-wrapper mb-3">
+                                <i class="fas fa-pencil-alt fa-2x text-primary"></i>
+                            </div>
+                            <h4 class="category-title">Kırtasiye</h4>
+                            <p class="text-muted">Defterler, kalemler ve ofis malzemeleri</p>
+                            <span class="badge bg-primary">130+ ürün</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Kategori 8 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <a href="#" class="text-decoration-none">
+                        <div class="category-card h-100 p-4 text-center">
+                            <div class="icon-wrapper mb-3">
+                                <i class="fas fa-ellipsis-h fa-2x text-primary"></i>
+                            </div>
+                            <h4 class="category-title">Diğer</h4>
+                            <p class="text-muted">Diğer kategorilere uymayan çeşitli ürünler</p>
+                            <span class="badge bg-primary">90+ ürün</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- Yeni Eklenen Ürünler -->
+    <section class="new-products py-5">
+        <div class="container">
+            <h2 class="section-title mb-4">Yeni Eklenen Ürünler</h2>
+            <div class="row g-4">
+                <!-- Ürün 1 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card product-card h-100">
+                        <div class="badge bg-success position-absolute top-0 end-0 m-2">Yeni</div>
+                        <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Ürün Resmi">
+                        <div class="card-body">
+                            <h5 class="card-title">Calculus Ders Kitabı</h5>
+                            <p class="card-text text-muted">Mühendislik Fakültesi, 1. sınıf kitabı. Hiç kullanılmadı.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price fw-bold">120 TL</span>
+                                <span class="location"><i class="fas fa-map-marker-alt"></i> Merkez Kampüs</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <a href="product-detail.html" class="btn btn-outline-primary w-100">İncele</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ürün 2 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card product-card h-100">
+                        <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Ürün Resmi">
+                        <div class="card-body">
+                            <h5 class="card-title">Grafik Tablet</h5>
+                            <p class="card-text text-muted">Wacom marka, az kullanılmış grafik tablet. Kutulu.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price fw-bold">450 TL</span>
+                                <span class="location"><i class="fas fa-map-marker-alt"></i> Doğu Kampüs</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <a href="product-detail.html" class="btn btn-outline-primary w-100">İncele</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ürün 3 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card product-card h-100">
+                        <div class="badge bg-danger position-absolute top-0 end-0 m-2">İndirim</div>
+                        <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Ürün Resmi">
+                        <div class="card-body">
+                            <h5 class="card-title">Çalışma Masası</h5>
+                            <p class="card-text text-muted">Beyaz renk, çekmeceli çalışma masası. 1 yıl kullanıldı.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price fw-bold">200 TL</span>
+                                <span class="location"><i class="fas fa-map-marker-alt"></i> Batı Kampüs</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <a href="product-detail.html" class="btn btn-outline-primary w-100">İncele</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ürün 4 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card product-card h-100">
+                        <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Ürün Resmi">
+                        <div class="card-body">
+                            <h5 class="card-title">Spor Ayakkabı</h5>
+                            <p class="card-text text-muted">Nike marka, 43 numara, 2 kez giyilmiş spor ayakkabı.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price fw-bold">350 TL</span>
+                                <span class="location"><i class="fas fa-map-marker-alt"></i> Spor Merkezi</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <a href="product-detail.html" class="btn btn-outline-primary w-100">İncele</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="#" class="btn btn-primary">Tüm Yeni Ürünleri Gör</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="mb-3">KampüsMarket</h5>
+                    <p>Üniversite öğrencileri arasında güvenli ve kolay alışveriş platformu.</p>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5 class="mb-3">Hızlı Linkler</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white text-decoration-none">Ana Sayfa</a></li>
+                        <li><a href="categories.html" class="text-white text-decoration-none">Kategoriler</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Yeni İlanlar</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Hakkımızda</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5 class="mb-3">Kategoriler</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">Ders Kitapları</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Elektronik</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Mobilya</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Giyim</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5 class="mb-3">İletişim</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Üniversite Kampüsü, Merkez Bina</li>
+                        <li><i class="fas fa-phone me-2"></i> (0212) 123 45 67</li>
+                        <li><i class="fas fa-envelope me-2"></i> iletisim@kampusmarket.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2023 KampüsMarket. Tüm hakları saklıdır.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-white text-decoration-none me-3">Gizlilik Politikası</a>
+                    <a href="#" class="text-white text-decoration-none">Kullanım Şartları</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

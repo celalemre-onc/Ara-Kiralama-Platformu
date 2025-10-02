@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+
+<html lang="tr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profilim - Kampüs Market</title>
+
+    <!-- Bootstrap CSS -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Özel CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        body {
+
+            background-color: #f9f9f9;
+
+            color: #333;
+
+        }
+
+        
+
+        .profile-section {
+
+            background-color: #ffffff;
+
+            border-radius: 8px;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+
+        }
+
+        
+
+        .profile-header {
+
+            padding: 20px;
+
+            border-bottom: 1px solid #f0f0f0;
+
+        }
+
+        
+
+        .profile-avatar {
+
+            width: 100px;
+
+            height: 100px;
+
+            border-radius: 50%;
+
+            overflow: hidden;
+
+            margin-right: 20px;
+
+        }
+
+        
+
+        .profile-avatar img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+        }
+
+        
+
+        .profile-stats {
+
+            display: flex;
+
+            justify-content: space-around;
+
+            padding: 15px 0;
+
+            border-bottom: 1px solid #f0f0f0;
+
+        }
+
+        
+
+        .stat-item {
+
+            text-align: center;
+
+        }
+
+        
+
+        .stat-value {
+
+            font-size: 1.5rem;
+
+            font-weight: 600;
+
+            color: #4a89dc;
+
+        }
+
+        
+
+        .stat-label {
+
+            font-size: 0.8rem;
+
+            color: #777;
+
+        }
+
+        
+
+        .profile-body {
+
+            padding: 20px;
+
+        }
+
+        
+
+        .nav-pills .nav-link {
+
+            color: #555;
+
+            border-radius: 6px;
+
+            padding: 10px 15px;
+
+        }
+
+        
+
+        .nav-pills .nav-link.active {
+
+            background-color: #4a89dc;
+
+            color: white;
+
+        }
+
+        
+
+        .tab-content {
+
+            padding: 20px 0;
+
+        }
+
+        
+
+        .product-card {
+
+            border: none;
+
+            border-radius: 8px;
+
+            overflow: hidden;
+
+            transition: transform 0.3s ease;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+
+            height: 100%;
+
+        }
+
+        
+
+        .product-card:hover {
+
+            transform: translateY(-5px);
+
+        }
+
+        
+
+        .product-image {
+
+            height: 180px;
+
+            background-color: #f5f5f5;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            overflow: hidden;
+
+        }
+
+        
+
+        .product-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+        }
+
+        
+
+        .btn-primary {
+
+            background-color: #4a89dc;
+
+            border-color: #4a89dc;
+
+        }
+
+        
+
+        .btn-primary:hover {
+
+            background-color: #3b7ddb;
+
+            border-color: #3b7ddb;
+
+        }
+
+        
+
+        .btn-outline-primary {
+
+            border-color: #4a89dc;
+
+            color: #4a89dc;
+
+        }
+
+        
+
+        .btn-outline-primary:hover {
+
+            background-color: #4a89dc;
+
+            color: white;
+
+        }
+
+        
+
+        footer {
+
+            background-color: #2c3e50;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+
+        <div class="container">
+
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+
+                <i class="fas fa-store text-primary me-2"></i>
+
+                <span class="fw-bold">KampüsMarket</span>
+
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="index.html">Ana Sayfa</a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="categories.html">Kategoriler</a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="ilan-ekle.html">İlan Ver</a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="hakkimizda.html">Hakkımızda</a>
+
+                    </li>
+
+                    <li class="nav-item ms-lg-3">
+
+                        <a class="btn btn-outline-primary btn-sm d-flex align-items-center" href="profile.html">
+
+                            <i class="fas fa-user me-2"></i> Profilim
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- Ana İçerik -->
+
+    <div class="container py-5">
+
+        <div class="row">
+
+            <!-- Sol Kolon - Profil Bilgileri -->
+
+            <div class="col-lg-4 mb-4">
+
+                <div class="profile-section mb-4">
+
+                    <div class="profile-header d-flex align-items-center">
+
+                        <div class="profile-avatar">
+
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profil Fotoğrafı">
+
+                        </div>
+
+                        <div>
+
+                            <h5 class="mb-1">Ahmet Yılmaz</h5>
+
+                            <p class="text-muted mb-0">@ahmetyilmaz</p>
+
+                            <div class="mt-2">
+
+                                <span class="badge bg-primary">Bilgisayar Mühendisliği</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="profile-stats">
+
+                        <div class="stat-item">
+
+                            <div class="stat-value">12</div>
+
+                            <div class="stat-label">İlan</div>
+
+                        </div>
+
+                        <div class="stat-item">
+
+                            <div class="stat-value">4.8</div>
+
+                            <div class="stat-label">Puan</div>
+
+                        </div>
+
+                        <div class="stat-item">
+
+                            <div class="stat-value">24</div>
+
+                            <div class="stat-label">Satış</div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="profile-body">
+
+                        <p class="mb-3">
+
+                            Bilgisayar Mühendisliği 3. sınıf öğrencisiyim. Kullanmadığım ders kitaplarını ve elektronik eşyaları satıyorum.
+
+                        </p>
+
+                        
+
+                        <div class="d-grid gap-2">
+
+                            <a href="profil-duzenle.html" class="btn btn-primary">
+
+                                <i class="fas fa-user-edit me-2"></i> Profili Düzenle
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                
+
+                <div class="profile-section">
+
+                    <div class="profile-header">
+
+                        <h5 class="mb-0">İletişim Bilgileri</h5>
+
+                    </div>
+
+                    <div class="profile-body">
+
+                        <ul class="list-group list-group-flush">
+
+                            <li class="list-group-item px-0 d-flex align-items-center">
+
+                                <i class="fas fa-envelope text-muted me-3"></i>
+
+                                <span>ahmet.yilmaz@example.com</span>
+
+                            </li>
+
+                            <li class="list-group-item px-0 d-flex align-items-center">
+
+                                <i class="fas fa-phone text-muted me-3"></i>
+
+                                <span>+90 (555) 123 45 67</span>
+
+                            </li>
+
+                            <li class="list-group-item px-0 d-flex align-items-center">
+
+                                <i class="fas fa-map-marker-alt text-muted me-3"></i>
+
+                                <span>Merkez Kampüs</span>
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            
+
+            <!-- Sağ Kolon - İlanlar ve Favoriler -->
+
+            <div class="col-lg-8">
+
+                <div class="profile-section">
+
+                    <div class="profile-header">
+
+                        <ul class="nav nav-pills" id="profileTabs" role="tablist">
+
+                            <li class="nav-item" role="presentation">
+
+                                <button class="nav-link active" id="ilanlarim-tab" data-bs-toggle="tab" data-bs-target="#ilanlarim" type="button" role="tab" aria-controls="ilanlarim" aria-selected="true">İlanlarım</button>
+
+                            </li>
+
+                            <li class="nav-item" role="presentation">
+
+                                <button class="nav-link" id="favorilerim-tab" data-bs-toggle="tab" data-bs-target="#favorilerim" type="button" role="tab" aria-controls="favorilerim" aria-selected="false">Favorilerim</button>
+
+                            </li>
+
+                            <li class="nav-item" role="presentation">
+
+                                <button class="nav-link" id="mesajlarim-tab" data-bs-toggle="tab" data-bs-target="#mesajlarim" type="button" role="tab" aria-controls="mesajlarim" aria-selected="false">Mesajlarım</button>
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                    
+
+                    <div class="profile-body">
+
+                        <div class="tab-content" id="profileTabsContent">
+
+                            <!-- İlanlarım Tab -->
+
+                            <div class="tab-pane fade show active" id="ilanlarim" role="tabpanel" aria-labelledby="ilanlarim-tab">
+
+                                <div class="row g-3">
+
+                                    <!-- İlan 1 -->
+
+                                    <div class="col-md-6 col-lg-4">
+
+                                        <div class="product-card">
+
+                                            <div class="product-image">
+
+                                                <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Ürün">
+
+                                            </div>
+
+                                            <div class="card-body">
+
+                                                <h6 class="card-title">Calculus Ders Kitabı</h6>
+
+                                                <p class="card-text text-primary fw-bold">120 TL</p>
+
+                                                <div class="d-flex justify-content-between">
+
+                                                    <span class="badge bg-success">Aktif</span>
+
+                                                    <small class="text-muted">2 gün önce</small>
+
+                                                </div>
+
+                                                <div class="d-flex justify-content-between mt-3">
+
+                                                    <a href="ilan-düzenle.html?id=1" class="btn btn-sm btn-outline-primary">Düzenle</a>
+
+                                                    <a href="product-detail.html?id=1" class="btn btn-sm btn-primary">Görüntüle</a>
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    
+
+                                    <!-- İlan 2 -->
+
+                                    <div class="col-md-6 col-lg-4">
+
+                                        <div class="product-card">
+
+                                            <div class="product-image">
+
+                                                <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Ürün">
+
+                                            </div>
+
+                                            <div class="card-body">
+
+                                                <h6 class="card-title">Fizik Laboratuvar Seti</h6>
+
+                                                <p class="card-text text-primary fw-bold">200 TL</p>
+
+                                                <div class="d-flex justify-content-between">
+
+                                                    <span class="badge bg-danger">Satıldı</span>
+
+                                                    <small class="text-muted">1 hafta önce</small>
+
+                                                </div>
+
+                                                <div class="d-flex justify-content-between mt-3">
+
+                                                    <a href="ilan-düzenle.html?id=2" class="btn btn-sm btn-outline-primary">Düzenle</a>
+
+                                                    <a href="product-detail.html?id=2" class="btn btn-sm btn-primary">Görüntüle</a>
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    
+
+                                    <!-- İlan 3 -->
+
+                                    <div class="col-md-6 col-lg-4">
+
+                                        <div class="product-card">
+
+                                            <div class="product-image">
+
+                                                <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=764&q=80" alt="Ürün">
+
+                                            </div>
+
+                                            <div class="card-body">
+
+                                                <h6 class="card-title">Programlama Kitapları Seti</h6>
+
+                                                <p class="card-text text-primary fw-bold">150 TL</p>
+
+                                                <div class="d-flex justify-content-between">
+
+                                                    <span class="badge bg-success">Aktif</span>
+
+                                                    <small class="text-muted">3 gün önce</small>
+
+                                                </div>
+
+                                                <div class="d-flex justify-content-between mt-3">
+
+                                                    <a href="ilan-düzenle.html?id=3" class="btn btn-sm btn-outline-primary">Düzenle</a>
+
+                                                    <a href="product-detail.html?id=3" class="btn btn-sm btn-primary">Görüntüle</a>
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            
+
+                            <!-- Favorilerim Tab -->
+
+                            <div class="tab-pane fade" id="favorilerim" role="tabpanel" aria-labelledby="favorilerim-tab">
+
+                                <div class="row g-3">
+
+                                    <!-- Favori 1 -->
+
+                                    <div class="col-md-6 col-lg-4">
+
+                                        <div class="product-card">
+
+                                            <div class="product-image">
+
+                                                <img src="https://images.unsplash.com/photo-1629131726692-1accd0c53ce0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Ürün">
+
+                                            </div>
+
+                                            <div class="card-body">
+
+                                                <h6 class="card-title">Bilgisayar Monitörü</h6>
+
+                                                <p class="card-text text-primary fw-bold">800 TL</p>
+
+                                                <div class="d-flex justify-content-between">
+
+                                                    <span class="text-muted">Mehmet K.</span>
+
+                                                    <small class="text-muted">1 gün önce</small>
+
+                                                </div>
+
+                                                <div class="d-flex justify-content-between mt-3">
+
+                                                    <button class="btn btn-sm btn-outline-danger">
+
+                                                        <i class="fas fa-heart-broken me-1"></i> Favorilerden Çıkar
+
+                                                    </button>
+
+                                                    <a href="product-detail.html?id=4" class="btn btn-sm btn-primary">Görüntüle</a>
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    
+
+                                    <!-- Favori 2 -->
+
+                                    <div class="col-md-6 col-lg-4">
+
+                                        <div class="product-card">
+
+                                            <div class="product-image">
+
+                                                <img src="https://images.unsplash.com/photo-1528297506728-9533d2ac3fa4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Ürün">
+
+                                            </div>
+
+                                            <div class="card-body">
+
+                                                <h6 class="card-title">Çalışma Masası</h6>
+
+                                                <p class="card-text text-primary fw-bold">350 TL</p>
+
+                                                <div class="d-flex justify-content-between">
+
+                                                    <span class="text-muted">Ayşe T.</span>
+
+                                                    <small class="text-muted">5 gün önce</small>
+
+                                                </div>
+
+                                                <div class="d-flex justify-content-between mt-3">
+
+                                                    <button class="btn btn-sm btn-outline-danger">
+
+                                                        <i class="fas fa-heart-broken me-1"></i> Favorilerden Çıkar
+
+                                                    </button>
+
+                                                    <a href="product-detail.html?id=5" class="btn btn-sm btn-primary">Görüntüle</a>
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            
+
+                            <!-- Mesajlarım Tab -->
+
+                            <div class="tab-pane fade" id="mesajlarim" role="tabpanel" aria-labelledby="mesajlarim-tab">
+
+                                <div class="list-group">
+
+                                    <a href="#" class="list-group-item list-group-item-action">
+
+                                        <div class="d-flex w-100 justify-content-between align-items-center">
+
+                                            <div>
+
+                                                <h6 class="mb-1">Zeynep Kaya</h6>
+
+                                                <p class="mb-1 text-muted small">Calculus Ders Kitabı hakkında</p>
+
+                                            </div>
+
+                                            <small class="text-muted">3 saat önce</small>
+
+                                        </div>
+
+                                        <p class="mb-1">Kitap hala satılık mı? Fiyatta pazarlık yapabilir miyiz?</p>
+
+                                    </a>
+
+                                    <a href="#" class="list-group-item list-group-item-action">
+
+                                        <div class="d-flex w-100 justify-content-between align-items-center">
+
+                                            <div>
+
+                                                <h6 class="mb-1">Burak Demir</h6>
+
+                                                <p class="mb-1 text-muted small">Programlama Kitapları Seti hakkında</p>
+
+                                            </div>
+
+                                            <small class="text-muted">1 gün önce</small>
+
+                                        </div>
+
+                                        <p class="mb-1">Hangi kitaplar var sette? Java kitabı var mı?</p>
+
+                                    </a>
+
+                                    <a href="#" class="list-group-item list-group-item-action">
+
+                                        <div class="d-flex w-100 justify-content-between align-items-center">
+
+                                            <div>
+
+                                                <h6 class="mb-1">Elif Yıldız</h6>
+
+                                                <p class="mb-1 text-muted small">Fizik Laboratuvar Seti hakkında</p>
+
+                                            </div>
+
+                                            <small class="text-muted">3 gün önce</small>
+
+                                        </div>
+
+                                        <p class="mb-1">Teşekkürler, ürün elime ulaştı. Her şey için sağolun!</p>
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Footer -->
+
+    <footer class="text-white py-4 mt-4">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-lg-4 mb-4 mb-lg-0">
+
+                    <h5 class="mb-3">KampüsMarket</h5>
+
+                    <p class="small">Üniversite öğrencileri arasında güvenli ve kolay alışveriş platformu.</p>
+
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+
+                    <h5 class="mb-3">Hızlı Linkler</h5>
+
+                    <ul class="list-unstyled small">
+
+                        <li><a href="index.html" class="text-white text-decoration-none">Ana Sayfa</a></li>
+
+                        <li><a href="categories.html" class="text-white text-decoration-none">Kategoriler</a></li>
+
+                        <li><a href="ilan-ekle.html" class="text-white text-decoration-none">İlan Ver</a></li>
+
+                        <li><a href="hakkimizda.html" class="text-white text-decoration-none">Hakkımızda</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+
+                    <h5 class="mb-3">İletişim</h5>
+
+                    <ul class="list-unstyled small">
+
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Üniversite Kampüsü, Merkez Bina</li>
+
+                        <li><i class="fas fa-phone me-2"></i> (0212) 123 45 67</li>
+
+                        <li><i class="fas fa-envelope me-2"></i> iletisim@kampusmarket.com</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <hr class="my-4">
+
+            <div class="row">
+
+                <div class="col-md-6 text-center text-md-start">
+
+                    <p class="mb-0 small">&copy; 2023 KampüsMarket. Tüm hakları saklıdır.</p>
+
+                </div>
+
+                <div class="col-md-6 text-center text-md-end">
+
+                    <a href="#" class="text-white text-decoration-none me-3 small">Gizlilik Politikası</a>
+
+                    <a href="#" class="text-white text-decoration-none small">Kullanım Şartları</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html> 

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İlan Düzenle - Kampüs Market</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f9f9f9;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .form-control, .form-select {
+            border: 1px solid #e0e0e0;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #4a89dc;
+            box-shadow: 0 0 0 0.15rem rgba(74, 137, 220, 0.15);
+        }
+        
+        .preview-card {
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .preview-image {
+            height: 180px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .preview-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .upload-area {
+            border: 2px dashed #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .upload-area:hover {
+            border-color: #4a89dc;
+            background-color: #f8f9fa;
+        }
+        
+        .image-preview {
+            position: relative;
+            display: inline-block;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .image-preview img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .image-preview .remove-image {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 20px;
+            height: 20px;
+            background-color: #dc3545;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="logo-container me-2">
+                    <div class="logo-circle bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 35px; height: 35px;">
+                        <i class="fas fa-store text-white"></i>
+                    </div>
+                </div>
+                <span class="fw-bold text-primary">Kampüs<span class="text-dark">Market</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Ana Sayfa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Kategoriler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ilan-ekle.html">İlan Ver</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Hakkımızda</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="dropdown">
+                        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="https://via.placeholder.com/32" alt="Profil" class="rounded-circle me-2" width="32" height="32">
+                            <span class="d-none d-sm-inline">Ahmet</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2 text-muted"></i> Profilim</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2 text-muted"></i> Ayarlar</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2 text-muted"></i> Çıkış</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Ana İçerik -->
+    <div class="container py-5 mt-5">
+        <div class="row">
+            <div class="col-lg-8 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="mb-4">İlan Düzenle</h4>
+                        
+                        <form id="editForm">
+                            <!-- İlan Bilgileri -->
+                            <div class="mb-3">
+                                <label for="ilanBaslik" class="form-label">İlan Başlığı</label>
+                                <input type="text" class="form-control" id="ilanBaslik" value="Wacom Grafik Tablet" required>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="kategori" class="form-label">Kategori</label>
+                                    <select class="form-select" id="kategori" required>
+                                        <option value="">Kategori seçin</option>
+                                        <option value="1" selected>Elektronik</option>
+                                        <option value="2">Kitaplar</option>
+                                        <option value="3">Mobilya</option>
+                                        <option value="4">Giyim</option>
+                                        <option value="5">Spor</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="durum" class="form-label">Ürün Durumu</label>
+                                    <select class="form-select" id="durum" required>
+                                        <option value="">Durum seçin</option>
+                                        <option value="1" selected>Az Kullanılmış</option>
+                                        <option value="2">Yeni Gibi</option>
+                                        <option value="3">Yeni</option>
+                                        <option value="4">İyi</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="aciklama" class="form-label">Açıklama</label>
+                                <textarea class="form-control" id="aciklama" rows="4" required>Wacom One grafik tablet, 1 yıldır kullanıyorum. Kutusu ve tüm aksesuarları mevcut. Çizimlerde hiçbir sorun yok, temiz ve bakımlı.</textarea>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="fiyat" class="form-label">Fiyat (TL)</label>
+                                    <input type="number" class="form-control" id="fiyat" value="450" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="kampus" class="form-label">Kampüs</label>
+                                    <select class="form-select" id="kampus" required>
+                                        <option value="">Konum seçin</option>
+                                        <option value="1" selected>Doğu Kampüs</option>
+                                        <option value="2">Batı Kampüs</option>
+                                        <option value="3">Merkez Kampüs</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- Fotoğraflar -->
+                            <div class="mb-4">
+                                <label class="form-label">Mevcut Fotoğraflar</label>
+                                <div class="d-flex flex-wrap">
+                                    <div class="image-preview">
+                                        <img src="https://via.placeholder.com/150" alt="Ürün Fotoğrafı 1">
+                                        <div class="remove-image"><i class="fas fa-times"></i></div>
+                                    </div>
+                                    <div class="image-preview">
+                                        <img src="https://via.placeholder.com/150" alt="Ürün Fotoğrafı 2">
+                                        <div class="remove-image"><i class="fas fa-times"></i></div>
+                                    </div>
+                                    <div class="image-preview">
+                                        <img src="https://via.placeholder.com/150" alt="Ürün Fotoğrafı 3">
+                                        <div class="remove-image"><i class="fas fa-times"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">Yeni Fotoğraf Ekle</label>
+                                <div class="upload-area" id="uploadArea">
+                                    <i class="fas fa-cloud-upload-alt mb-2" style="font-size: 1.5rem; color: #adb5bd;"></i>
+                                    <p class="mb-0">Fotoğrafları buraya sürükleyin veya tıklayın</p>
+                                    <p class="text-muted small">En fazla 5 fotoğraf</p>
+                                    <input type="file" id="fotograflar" multiple accept="image/*" class="d-none">
+                                </div>
+                            </div>
+                            
+                            <!-- Butonlar -->
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <button type="button" class="btn btn-danger me-2" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                                        <i class="fas fa-trash-alt me-1"></i> İlanı Sil
+                                    </button>
+                                    <a href="profile.html" class="btn btn-outline-secondary">
+                                        <i class="fas fa-times me-1"></i> İptal
+                                    </a>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-1"></i> Kaydet
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Önizleme -->
+            <div class="col-lg-4">
+                <div class="sticky-top" style="top: 100px;">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="mb-3">İlan Önizleme</h5>
+                            <div class="preview-card">
+                                <div class="preview-image">
+                                    <img src="https://via.placeholder.com/300x180" class="img-fluid" alt="Ürün Görseli" id="previewImage">
+                                </div>
+                                <div class="p-3">
+                                    <h5 id="previewTitle">Wacom Grafik Tablet</h5>
+                                    <p class="text-muted small" id="previewCategory">Elektronik</p>
+                                    <p class="small text-truncate" id="previewDescription">Wacom One grafik tablet, 1 yıldır kullanıyorum. Kutusu ve tüm aksesuarları mevcut.</p>
+                                    <div class="d-flex justify-content-between align-items-center mt-2">
+                                        <span class="fw-bold text-primary" id="previewPrice">450 TL</span>
+                                        <span class="badge bg-success" id="previewCondition">Az Kullanılmış</span>
+                                    </div>
+                                    <div class="d-flex align-items-center mt-2">
+                                        <i class="fas fa-map-marker-alt text-muted me-1"></i>
+                                        <span class="text-muted small" id="previewLocation">Doğu Kampüs</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="alert alert-info mt-3 small">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Bu önizleme, ilanınızın nasıl görüneceğini gösterir.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- İlan Silme Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">İlanı Sil</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Bu ilanı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">İptal</button>
+                    <button type="button" class="btn btn-danger" id="confirmDelete">İlanı Sil</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-white py-4 mt-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="mb-3">KampüsMarket</h5>
+                    <p class="small">Üniversite öğrencileri arasında güvenli ve kolay alışveriş platformu.</p>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                    <h5 class="mb-3">Hızlı Linkler</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="index.html" class="text-white text-decoration-none">Ana Sayfa</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Kategoriler</a></li>
+                        <li><a href="ilan-ekle.html" class="text-white text-decoration-none">İlan Ver</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Hakkımızda</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="mb-3">İletişim</h5>
+                    <ul class="list-unstyled small">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Üniversite Kampüsü, Merkez Bina</li>
+                        <li><i class="fas fa-phone me-2"></i> (0212) 123 45 67</li>
+                        <li><i class="fas fa-envelope me-2"></i> iletisim@kampusmarket.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 small">&copy; 2023 KampüsMarket. Tüm hakları saklıdır.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-white text-decoration-none me-3 small">Gizlilik Politikası</a>
+                    <a href="#" class="text-white text-decoration-none small">Kullanım Şartları</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Özel JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Form elemanları
+            const ilanBaslik = document.getElementById('ilanBaslik');
+            const kategori = document.getElementById('kategori');
+            const durum = document.getElementById('durum');
+            const aciklama = document.getElementById('aciklama');
+            const fiyat = document.getElementById('fiyat');
+            const kampus = document.getElementById('kampus');
+            
+            // Önizleme elemanları
+            const previewTitle = document.getElementById('previewTitle');
+            const previewCategory = document.getElementById('previewCategory');
+            const previewDescription = document.getElementById('previewDescription');
+            const previewPrice = document.getElementById('previewPrice');
+            const previewLocation = document.getElementById('previewLocation');
+            const previewCondition = document.getElementById('previewCondition');
+            
+            // Başlık değiştiğinde önizlemeyi güncelle
+            ilanBaslik.addEventListener('input', function() {
+                previewTitle.textContent = this.value || 'İlan Başlığı';
+            });
+            
+            // Kategori değiştiğinde önizlemeyi güncelle
+            kategori.addEventListener('change', function() {
+                const selectedOption = this.options[this.selectedIndex];
+                previewCategory.textContent = selectedOption.text !== 'Kategori seçin' ? selectedOption.text : 'Kategori';
+            });
+            
+            // Açıklama değiştiğinde önizlemeyi güncelle
+            aciklama.addEventListener('input', function() {
+                previewDescription.textContent = this.value || 'Ürün açıklaması burada görünecektir...';
+            });
+            
+            // Fiyat değiştiğinde önizlemeyi güncelle
+            fiyat.addEventListener('input', function() {
+                let fiyatText = this.value ? `${this.value} TL` : '0 TL';
+                previewPrice.textContent = fiyatText;
+            });
+            
+            // Konum değiştiğinde önizlemeyi güncelle
+            kampus.addEventListener('change', function() {
+                const selectedOption = this.options[this.selectedIndex];
+                previewLocation.textContent = selectedOption.text !== 'Konum seçin' ? selectedOption.text : 'Konum';
+            });
+            
+            // Durum değiştiğinde önizlemeyi güncelle
+            durum.addEventListener('change', function() {
+                const selectedOption = this.options[this.selectedIndex];
+                previewCondition.textContent = selectedOption.text !== 'Durum seçin' ? selectedOption.text : 'Durum';
+            });
+            
+            // Fotoğraf yükleme alanı
+            const uploadArea = document.getElementById('uploadArea');
+            const fotograflarInput = document.getElementById('fotograflar');
+            
+            uploadArea.addEventListener('click', function() {
+                fotograflarInput.click();
+            });
+            
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('border-primary');
+            });
+            
+            uploadArea.addEventListener('dragleave', function() {
+                this.classList.remove('border-primary');
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('border-primary');
+                fotograflarInput.files = e.dataTransfer.files;
+                updateImagePreview();
+            });
+            
+            fotograflarInput.addEventListener('change', updateImagePreview);
+            
+            function updateImagePreview() {
+                if (fotograflarInput.files && fotograflarInput.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        document.getElementById('previewImage').src = e.target.result;
+                    };
+                    
+                    reader.readAsDataURL(fotograflarInput.files[0]);
+                }
+            }
+            
+            // Form gönderimi
+            const editForm = document.getElementById('editForm');
+            
+            editForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Yükleme simülasyonu
+                const submitBtn = editForm.querySelector('button[type="submit"]');
+                const originalBtnText = submitBtn.innerHTML;
+                
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Kaydediliyor...';
+                
+                // 2 saniye sonra tamamlandı mesajı göster
+                setTimeout(function() {
+                    alert('İlanınız başarıyla güncellendi!');
+                    window.location.href = 'profile.html';
+                }, 2000);
+            });
+            
+            // İlan silme
+            document.getElementById('confirmDelete').addEventListener('click', function() {
+                // Silme işlemi simülasyonu
+                this.disabled = true;
+                this.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Siliniyor...';
+                
+                // 2 saniye sonra tamamlandı mesajı göster
+                setTimeout(function() {
+                    alert('İlanınız başarıyla silindi!');
+                    window.location.href = 'profile.html';
+                }, 2000);
+            });
+            
+            // Mevcut fotoğrafları silme
+            const removeImageBtns = document.querySelectorAll('.remove-image');
+            
+            removeImageBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.parentNode.remove();
+                });
+            });
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,139 @@
+﻿@model Proje406.Models.UrunListeViewModel
+@{
+    ViewData["Title"] = "Tüm Ürünler";
+}
+
+<section class="listings-section py-5 mt-5">
+    <div class="container">
+        <div class="row">
+            <!-- Filtre Sidebar -->
+            <div class="col-lg-3 mb-4 mb-lg-0">
+                <form method="get" asp-action="TumUrunler" asp-controller="Urun">
+                    <div class="filter-sidebar bg-white p-4 rounded shadow-sm sticky-lg-top" style="top: 80px;">
+                        <h5 class="mb-4 fw-bold">Filtreler</h5>
+
+                        <!-- Kategori -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-3">Kategori</h6>
+                            <select class="form-select" name="kategori">
+                                <option value="">Tüm Kategoriler</option>
+                                @foreach (var k in Model.Kategoriler)
+                                {
+                                    <option value="@k" selected="@(Model.SeciliKategori == k ? "selected" : null)">
+                                        @k
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- Durum -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-3">Durum</h6>
+                            @foreach (var durum in Model.Durumlar)
+                            {
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" name="durum" value="@durum"
+                                    @(Model.SeciliDurumlar.Contains(durum) ? "checked" : null) />
+                                    <label class="form-check-label">@durum</label>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Konum -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-3">Konum</h6>
+                            <select class="form-select" name="konum">
+                                <option value="">Tüm Kampüsler</option>
+                                @foreach (var konum in Model.Konumlar)
+                                {
+                                    <option value="@konum" selected="@(Model.SeciliKonum == konum ? "selected" : null)">
+                                        @konum
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- Fiyat Aralığı -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-3">Fiyat Aralığı</h6>
+                            <div class="d-flex align-items-center mb-3">
+                                <input type="number" name="minFiyat" value="@Model.MinFiyat" class="form-control me-2" placeholder="Min">
+                                <span class="text-muted">-</span>
+                                <input type="number" name="maxFiyat" value="@Model.MaxFiyat" class="form-control ms-2" placeholder="Max">
+                            </div>
+                        </div>
+
+                        <!-- Yayınlanma Tarihi -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-3">Yayınlanma Tarihi</h6>
+                            @{
+                                var tarihSecenekleri = new List<string> { "Bugün", "Son7Gün", "Son30Gün" };
+                            }
+                            @foreach (var secenek in tarihSecenekleri)
+                            {
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="tarih" value="@secenek"
+                                    @(Model.SeciliTarih == secenek ? "checked" : null) />
+                                    <label class="form-check-label">@secenek</label>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">Filtreleri Uygula</button>
+                            <a href="@Url.Action("TumUrunler", "Urun")" class="btn btn-outline-secondary">Temizle</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Ürünler -->
+            <div class="col-lg-9">
+                <div class="row g-4">
+                    @if (Model.Urunler.Any())
+                    {
+                        @foreach (var urun in Model.Urunler)
+                        {
+                            var kiradaMi = urun.KiralamaTalepleri != null &&
+                            urun.KiralamaTalepleri.Any(t =>
+                            t.Durum != "KiralamaSonlandi"
+                            );
+
+                            var durumEtiketi = kiradaMi ? "Kirada" : "Müsait";
+                            var renk = kiradaMi ? "danger" : "success";
+
+                            <div class="col-md-6 col-lg-4">
+                                <div class="card product-card h-100 position-relative">
+                                    <!-- Kirada / Müsait Rozeti -->
+                                    <div class="badge bg-@renk position-absolute top-0 end-0 m-2">@durumEtiketi</div>
+
+                                    <img src="@urun.ResimUrl" class="card-img-top" alt="@urun.Isim">
+                                    <div class="card-body">
+                                        <h5 class="card-title">@urun.Isim</h5>
+                                        <p class="price fw-bold">@urun.Fiyat.ToString("N2") TL</p>
+                                        <p class="text-muted small">@urun.Aciklama</p>
+                                    </div>
+                                    <div class="card-footer d-flex justify-content-between align-items-center bg-white">
+                                        <div class="location">
+                                            <i class="fas fa-map-marker-alt me-1"></i> @urun.Konum.Ad
+                                        </div>
+                                        <small class="text-muted">@urun.EklenmeTarihi.ToShortDateString()</small>
+                                    </div>
+                                    <div class="card-footer bg-white">
+                                        <a href="@Url.Action("UrunDetay", "Urun", new { id = urun.Id })" class="btn btn-outline-primary w-100">İncele</a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="col-12 text-center text-muted">
+                            Ürün bulunamadı.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nasıl Çalışır - RentCar</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        /* Modern How It Works Page Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .hero-how-it-works {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            color: white;
+            padding-top: 80px;
+        }
+        
+        .hero-how-it-works::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1.5" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+        
+        .step-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .step-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 1.2rem 0;
+            background: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .step-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        .step-container:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.15);
+        }
+        
+        .step-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+        
+        .step-description {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+        
+        .step-features {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .step-features li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+            color: #555;
+        }
+        
+        .step-features li i {
+            color: #667eea;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .timeline-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: relative;
+        }
+        
+        .timeline-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="0,0 100,0 80,100 0,80" fill="rgba(255,255,255,0.05)"/></svg>');
+        }
+        
+        .timeline-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: rgba(255,255,255,0.3);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-event {
+            position: relative;
+            margin: 3rem 0;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .timeline-event:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-event:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-event:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-event:nth-child(4) { animation-delay: 0.4s; }
+        .timeline-event:nth-child(5) { animation-delay: 0.5s; }
+        
+        .timeline-content {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            width: 45%;
+        }
+        
+        .timeline-event:nth-child(odd) .timeline-content {
+            margin-left: auto;
+            margin-right: 5%;
+        }
+        
+        .timeline-event:nth-child(even) .timeline-content {
+            margin-right: auto;
+            margin-left: 5%;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.3);
+            box-shadow: 0 0 0 4px rgba(255,255,255,0.1);
+        }
+        
+        .benefits-section {
+            padding: 6rem 0;
+            background: #f8f9fa;
+        }
+        
+        .benefit-card {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            height: 100%;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(102, 126, 234, 0.2);
+        }
+        
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .cta-section {
+            background: linear-gradient(120deg, #4f8cff 0%, #6a82fb 100%);
+            padding: 6rem 0;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1.5" fill="rgba(255,255,255,0.1)"/></svg>');
+        }
+        
+        .btn-cta {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            margin: 0.5rem;
+        }
+        
+        .btn-cta:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            color: white;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .step-container {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .step-container:nth-child(1) { animation-delay: 0.1s; }
+        .step-container:nth-child(2) { animation-delay: 0.2s; }
+        .step-container:nth-child(3) { animation-delay: 0.3s; }
+        .step-container:nth-child(4) { animation-delay: 0.4s; }
+        .step-container:nth-child(5) { animation-delay: 0.5s; }
+        .step-container:nth-child(6) { animation-delay: 0.6s; }
+        .step-container:nth-child(7) { animation-delay: 0.7s; }
+        .step-container:nth-child(8) { animation-delay: 0.8s; }
+        .step-container:nth-child(9) { animation-delay: 0.9s; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .step-container {
+                padding: 1.5rem;
+                margin: 1rem 0;
+            }
+            
+            .step-title {
+                font-size: 1.25rem;
+            }
+            
+            .step-description {
+                font-size: 0.95rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+                line-height: 1.3;
+            }
+            
+            .step-container {
+                padding: 1.2rem;
+                margin: 0.8rem 0;
+            }
+            
+            .step-title {
+                font-size: 1.2rem;
+            }
+            
+            .step-description {
+                font-size: 0.9rem;
+                line-height: 1.5;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 10px;">
+                    <i class="fas fa-car" style="color: white; font-size: 1.2rem;"></i>
+                </div>
+                <span class="fw-bold" style="font-size: 1.3rem; color: #333;">RentCar</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Ana Sayfa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">Hakkımızda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="vehicles.html">Araçlar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services.html">Hizmetler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="how-it-works.html">Nasıl Çalışır?</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">İletişim</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-outline-primary ms-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            <i class="fas fa-user me-1"></i>Giriş Yap
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-how-it-works">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Araç Kiralama <br><span style="background: linear-gradient(45deg, #f093fb, #f5576c); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Nasıl Çalışır?</span></h1>
+                        <p class="hero-subtitle">RentCar ile araç kiralama süreci basit adımlarla tamamlanıyor. Önce bakiye yükleyin, admin onayı ile kiralama yapın!</p>
+                        <a href="#steps" class="btn btn-cta">
+                            <i class="fas fa-arrow-down me-2"></i>Süreci İnceleyin
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Steps Section -->
+    <section id="steps" class="step-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold mb-3" style="font-size: 3rem; color: #333;">Araç Kiralama Süreci</h2>
+                <p class="lead text-muted">8 kolay adımda araç kiralama</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <!-- Step 1 -->
+                    <div class="step-container mb-4">
+                        <h3 class="step-title">Kayıt Ol</h3>
+                        <p class="step-description">E-posta adresi ve telefon numaranızla kayıt formunu doldurarak hesabınızı oluşturun.</p>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="step-container mb-4">
+                        <h3 class="step-title">Giriş Yap</h3>
+                        <p class="step-description">E-posta ve şifrenizle güvenli şekilde sisteme giriş yapın ve hesabınıza erişin.</p>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="step-container mb-4">
+                        <h3 class="step-title">Profilinizi Tamamlayın</h3>
+                        <p class="step-description">Kişisel bilgilerinizi, ehliyet bilgilerinizi girin ve kimlik doğrulamanızı tamamlayın.</p>
+                    </div>
+                    
+                    <!-- Step 4 -->
+                    <div class="step-container mb-4">
+                        <h3 class="step-title">Bakiye Yükle</h3>
+                        <p class="step-description">Banka hesabımıza havale/EFT yapın ve dekont yükleyin. Admin onayı ile bakiyeniz hesabınıza yansıyacak.</p>
+                    </div>
+                    
+                    <!-- Step 5 -->
+                    <div class="step-container mb-4">
+                        <h3 class="step-title">Araç Kategorisi Seçin</h3>
+                        <p class="step-description">Otomobil, motosiklet, tekne, bisiklet, ATV veya drone kategorilerinden birini seçin.</p>
+                    </div>
+                    
+                    <!-- Step 7 -->
+                    <div class="step-container mb-4">
+                        <h3 class="step-title">Müsait Araçları İnceleyin</h3>
+                        <p class="step-description">Filtreleme seçenekleriyle araçları inceleyin, fiyatları ve özellikleri karşılaştırın.</p>
+                    </div>
+                    
+                    <!-- Step 8 -->
+                    <div class="step-container mb-4">
+                        <h3 class="step-title">Rezervasyon Oluşturun</h3>
+                        <p class="step-description">Seçtiğiniz aracı rezerve edin. Ücret hesabınızdaki bakiyeden otomatik olarak düşülecek.</p>
+                    </div>
+                    
+                    <!-- Step 9 -->
+                    <div class="step-container mb-4">
+                        <h3 class="step-title">Aracı Teslim Alın</h3>
+                        <p class="step-description">Belirlenen lokasyondan aracınızı teslim alın ve yolculuğunuza başlayın.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+        <div class="container position-relative">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold mb-3" style="font-size: 3rem;">Süreç Zaman Çizelgesi</h2>
+                <p class="lead opacity-75">Bakiye onayı admin kontrolünde, diğer işlemler anında tamamlanıyor</p>
+            </div>
+            
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-3 col-md-6 text-center">
+                    <div style="background: rgba(255,255,255,0.15); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 2.5rem 1.5rem; height: 100%;">
+                        <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem;">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h4 class="fw-bold mb-2">3-5 Dakika</h4>
+                        <p class="mb-0 opacity-90">Kayıt ve Profil Tamamlama</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <div style="background: rgba(255,255,255,0.15); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 2.5rem 1.5rem; height: 100%;">
+                        <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem;">
+                            <i class="fas fa-receipt"></i>
+                        </div>
+                        <h4 class="fw-bold mb-2">5-10 Dakika</h4>
+                        <p class="mb-0 opacity-90">Bakiye Yükleme & Dekont</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <div style="background: rgba(255,255,255,0.15); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 2.5rem 1.5rem; height: 100%;">
+                        <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem;">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4 class="fw-bold mb-2">2-24 Saat</h4>
+                        <p class="mb-0 opacity-90">Admin Onayı Bekleme</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <div style="background: rgba(255,255,255,0.15); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 2.5rem 1.5rem; height: 100%;">
+                        <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem;">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h4 class="fw-bold mb-2">5-10 Dakika</h4>
+                        <p class="mb-0 opacity-90">Araç Seçimi & Rezervasyon</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <div style="display: inline-block; background: rgba(255,255,255,0.2); backdrop-filter: blur(20px); border: 2px solid rgba(255,255,255,0.3); border-radius: 50px; padding: 1rem 3rem;">
+                    <h3 class="fw-bold mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Admin Onayı: 2-24 Saat
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+
+    <!-- Footer -->
+    <footer style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); color: white; padding: 4rem 0 2rem; position: relative; overflow: hidden;">
+        <!-- Background Pattern -->
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 0.1; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 20px 20px; pointer-events: none;"></div>
+        
+        <div class="container position-relative">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center mb-4">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                            <i class="fas fa-car" style="color: white; font-size: 1.5rem;"></i>
+                        </div>
+                        <h4 class="fw-bold mb-0">RentCar</h4>
+                    </div>
+                    <p class="text-light opacity-75 mb-4 lh-lg">Kara, deniz ve hava araçları kiralama konusunda Kuzey Kıbrıs'ın en kapsamlı platformu. Modern teknoloji ile güvenli, hızlı ve kolay kiralama deneyimi.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-light opacity-75" style="font-size: 1.5rem; transition: all 0.3s ease;">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-light opacity-75" style="font-size: 1.5rem; transition: all 0.3s ease;">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-light opacity-75" style="font-size: 1.5rem; transition: all 0.3s ease;">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-light opacity-75" style="font-size: 1.5rem; transition: all 0.3s ease;">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3">
+                    <h5 class="fw-bold mb-4">Hızlı Bağlantılar</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-light opacity-75 text-decoration-none">Ana Sayfa</a></li>
+                        <li class="mb-2"><a href="about.html" class="text-light opacity-75 text-decoration-none">Hakkımızda</a></li>
+                        <li class="mb-2"><a href="vehicles.html" class="text-light opacity-75 text-decoration-none">Araçlar</a></li>
+                        <li class="mb-2"><a href="services.html" class="text-light opacity-75 text-decoration-none">Hizmetler</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-light opacity-75 text-decoration-none">İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2">
+                    <h5 class="fw-bold mb-4">Kategoriler</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light opacity-75 text-decoration-none">Otomobil</a></li>
+                        <li class="mb-2"><a href="#" class="text-light opacity-75 text-decoration-none">Motosiklet</a></li>
+                        <li class="mb-2"><a href="#" class="text-light opacity-75 text-decoration-none">Tekne</a></li>
+                        <li class="mb-2"><a href="#" class="text-light opacity-75 text-decoration-none">ATV</a></li>
+                        <li class="mb-2"><a href="#" class="text-light opacity-75 text-decoration-none">Drone</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3">
+                    <h5 class="fw-bold mb-4">İletişim</h5>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-phone me-3" style="width: 20px;"></i>
+                        <span class="text-light opacity-75">+90 (392) 555 0123</span>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-envelope me-3" style="width: 20px;"></i>
+                        <span class="text-light opacity-75">info@rentcar.com</span>
+                    </div>
+                    <div class="d-flex align-items-start mb-4">
+                        <i class="fas fa-map-marker-alt me-3 mt-1" style="width: 20px;"></i>
+                        <span class="text-light opacity-75">Lefkoşa, Kuzey Kıbrıs</span>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4 opacity-25">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 text-light opacity-50">&copy; 2024 RentCar. Tüm hakları saklıdır.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light opacity-50 text-decoration-none me-3">Gizlilik Politikası</a>
+                    <a href="#" class="text-light opacity-50 text-decoration-none me-3">Kullanım Şartları</a>
+                    <a href="#" class="text-light opacity-50 text-decoration-none">Çerez Politikası</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Giriş Yap</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">E-posta</label>
+                            <input type="email" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Şifre</label>
+                            <input type="password" class="form-control">
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Beni hatırla</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p class="mb-0">Hesabınız yok mu? <a href="#" class="text-primary">Kayıt olun</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 30px rgba(0, 0, 0, 0.15)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Intersection Observer for step animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        // Initialize animations when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Pause animations initially
+            document.querySelectorAll('.step-container').forEach((step, index) => {
+                step.style.animationPlayState = 'paused';
+                observer.observe(step);
+            });
+        });
+
+        // Add scroll progress indicator
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            
+            let progressBar = document.getElementById('scroll-progress');
+            if (!progressBar) {
+                progressBar = document.createElement('div');
+                progressBar.id = 'scroll-progress';
+                progressBar.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 0%;
+                    height: 3px;
+                    background: linear-gradient(90deg, #667eea, #764ba2);
+                    z-index: 9999;
+                    transition: width 0.3s ease;
+                `;
+                document.body.appendChild(progressBar);
+            }
+            progressBar.style.width = scrolled + '%';
+        });
+
+        // Enhanced hover effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // CTA button effects
+            document.querySelectorAll('.btn-cta').forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px) scale(1.02)';
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Step container click effects
+            document.querySelectorAll('.step-container').forEach(container => {
+                container.addEventListener('click', function() {
+                    this.style.transform = 'translateY(-8px)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-5px)';
+                    }, 150);
+                });
+            });
+        });
+    </script>
+</body>
+</html> 
